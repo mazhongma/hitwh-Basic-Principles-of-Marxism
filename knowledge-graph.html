@@ -116,7 +116,37 @@
     display: flex;
     flex-direction: column;
     height: 100vh;
+    height: 100dvh;
     width: 100vw;
+  }
+  .app-shell.toolbar-hidden .toolbar {
+    display: none;
+  }
+  .toolbar-restore-btn {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    z-index: 26;
+    appearance: none;
+    border: 1px solid var(--accent-bd);
+    background: var(--surface);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    transition: transform 0.14s, background-color 0.14s, border-color 0.14s;
+  }
+  .toolbar-restore-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  body.darkroom .toolbar-restore-btn {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   }
 
   /* 顶栏工具条 */
@@ -1267,12 +1297,14 @@
 
       <button class="btn" id="toggleInspBtn" type="button">编辑栏</button>
       <button class="btn" id="themeToggle" type="button">暗室模式</button>
+      <button class="btn" id="hideToolbarBtn" type="button" title="收起顶部导航栏 (H)">▴ 收起顶栏</button>
     </div>
   </header>
 
   <div class="workspace">
     <!-- SVG 交互画布 -->
     <div class="canvas-wrap" id="canvasWrap">
+      <button class="toolbar-restore-btn hidden" id="showToolbarBtn" type="button" title="展开顶部工具栏 (H)">▾ 展开工具栏</button>
       <div class="mode-banner hidden" id="linkBanner">
         <span id="linkBannerText">连线模式：请点击起点节点</span>
         <button id="cancelLinkBtn" type="button">取消 (Esc)</button>
@@ -3359,6 +3391,29 @@ document.getElementById('closeInspBtn').addEventListener('click', () => setInspe
 mobileOpenInspBtn.addEventListener('click', () => setInspectorOpen(true));
 setInspectorOpen(false);
 
+// 顶部工具栏显隐开关（支持记忆与 H 快捷键）
+const TOOLBAR_KEY = 'kg_toolbar_hidden';
+const appShellEl = document.querySelector('.app-shell');
+const hideToolbarBtn = document.getElementById('hideToolbarBtn');
+const showToolbarBtn = document.getElementById('showToolbarBtn');
+function setToolbarHidden(hidden) {
+  const isHidden = Boolean(hidden);
+  if (appShellEl) appShellEl.classList.toggle('toolbar-hidden', isHidden);
+  if (showToolbarBtn) showToolbarBtn.classList.toggle('hidden', !isHidden);
+  if (isHidden) {
+    const sr = document.getElementById('searchResults');
+    const io = document.getElementById('ioMenu');
+    if (sr) sr.classList.add('hidden');
+    if (io) io.classList.add('hidden');
+  }
+  try { localStorage.setItem(TOOLBAR_KEY, isHidden ? '1' : '0'); } catch (e) {}
+}
+if (hideToolbarBtn) hideToolbarBtn.addEventListener('click', () => setToolbarHidden(true));
+if (showToolbarBtn) showToolbarBtn.addEventListener('click', () => setToolbarHidden(false));
+try {
+  if (localStorage.getItem(TOOLBAR_KEY) === '1') setToolbarHidden(true);
+} catch (e) {}
+
 // 搜索定位（支持标题/正文/口诀/关联多词检索，结果直接展示考点具体内容摘要并高亮）
 const searchInput = document.getElementById('searchInput');
 const searchResults = document.getElementById('searchResults');
@@ -3909,6 +3964,11 @@ document.addEventListener('keydown', e => {
   if (e.altKey && e.key === 'ArrowRight') {
     e.preventDefault();
     jumpForward();
+    return;
+  }
+  if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'h') {
+    e.preventDefault();
+    setToolbarHidden(!(appShellEl && appShellEl.classList.contains('toolbar-hidden')));
     return;
   }
 
