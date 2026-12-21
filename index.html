@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="est-time" content="纯离线复习工具包 · 知识图谱 + 137 题自测库">
+<title>HITWH 马克思主义基本原理 · 知识图谱与真题自测库</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-subtle: #f7f8fa;
+    --bg-card: #ffffff;
+    --border: #e5e7eb;
+    --border-strong: #cfd5df;
+    --ink: #111318;
+    --ink-2: #374151;
+    --ink-muted: #6b7280;
+    --accent: #1d4ed8;
+    --accent-soft: #eff4ff;
+    --accent-bd: rgba(29, 78, 216, 0.25);
+    --green: #047857;
+    --green-soft: #ecfdf5;
+    --green-bd: rgba(4, 120, 87, 0.25);
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-bd: rgba(180, 83, 9, 0.25);
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  body.darkroom {
+    --bg: #0e1116;
+    --bg-subtle: #151922;
+    --bg-card: #161b24;
+    --border: #252c39;
+    --border-strong: #354052;
+    --ink: #f1f5f9;
+    --ink-2: #cbd5e1;
+    --ink-muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --accent-bd: rgba(96, 165, 250, 0.35);
+    --green: #34d399;
+    --green-soft: rgba(16, 185, 129, 0.14);
+    --green-bd: rgba(16, 185, 129, 0.35);
+    --amber: #fbbf24;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --amber-bd: rgba(245, 158, 11, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 36px 22px 64px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 34px;
+  }
+  .brand-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-bd);
+  }
+  .mode-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .mode-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero {
+    margin-bottom: 32px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .hero p {
+    margin: 0 0 16px;
+    font-size: 15.5px;
+    color: var(--ink-2);
+    max-width: 720px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+  }
+  .pill.is-blue { background: var(--accent-soft); border-color: var(--accent-bd); color: var(--accent); }
+  .pill.is-green { background: var(--green-soft); border-color: var(--green-bd); color: var(--green); }
+
+  .entry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+  .entry-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 22px 20px;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .entry-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  }
+  body.darkroom .entry-card:hover {
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  }
+  .ec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .ec-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .ec-icon.is-kg { background: var(--accent-soft); border: 1px solid var(--accent-bd); }
+  .ec-icon.is-exam { background: var(--green-soft); border: 1px solid var(--green-bd); }
+  .ec-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+  }
+  .entry-card h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .entry-card p {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--ink-2);
+    flex: 1;
+  }
+  .ec-list {
+    margin: 0 0 18px;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+  .ec-list li { margin-bottom: 4px; }
+  .ec-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .entry-card.is-exam-card .ec-cta { color: var(--green); }
+  .entry-card.is-exam-card:hover { border-color: var(--green); }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .info-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 15px 16px;
+  }
+  .info-box h3 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .info-box p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  .notice {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-bd);
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .notice strong { color: var(--amber); }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 24px 14px 48px; }
+    .hero h1 { font-size: 23px; }
+    .entry-grid, .info-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand-tag">HITWH · MARXISM REVIEW KIT</span>
+      <button class="mode-btn" id="themeToggle" type="button">暗室模式</button>
+    </div>
+
+    <header class="hero">
+      <h1>马克思主义基本原理 · 知识图谱与刷题库</h1>
+      <p>面向哈工大（威海）期末复习整理的纯离线交互式学习工具包：用逻辑推演图谱串起前五章核心概念，并把历年真题、模拟试题与随堂小测逐题直连到对应考点卡片。</p>
+      <div class="pill-row">
+        <span class="pill is-blue">考纲范围：导论 — 第五章</span>
+        <span class="pill is-green">纯离线单文件 · 零外部依赖</span>
+        <span class="pill">266 节点概念图谱</span>
+        <span class="pill">9 套卷 · 共 137 题</span>
+        <span class="pill">支持电脑 / iPad / 手机</span>
+      </div>
+    </header>
+
+    <section class="entry-grid">
+      <a class="entry-card" href="./knowledge-graph.html">
+        <div class="ec-head">
+          <span class="ec-icon is-kg">🗺</span>
+          <span class="ec-badge">266 节点 · 28 关联</span>
+        </div>
+        <h2>马原知识图谱（概念重构版）</h2>
+        <p>按马克思主义内在理论逻辑重组为 7 大板块、20 个主题、138 个主概念与 100 个细化子概念，完整保留考纲内容、口诀与真题补遗。</p>
+        <ul class="ec-list">
+          <li>支持 4 档展开深度、画布内直接展开详情卡与多卡同开</li>
+          <li>支持正文高亮搜索、已考打勾、自定义编辑与 JSON/SVG/MD 导出</li>
+          <li>适配触屏双指缩放与暗室护眼模式</li>
+        </ul>
+        <span class="ec-cta">打开知识图谱 →</span>
+      </a>
+
+      <a class="entry-card is-exam-card" href="./exam-practice.html">
+        <div class="ec-head">
+          <span class="ec-icon is-exam">📝</span>
+          <span class="ec-badge">9 套卷 · 137 题</span>
+        </div>
+        <h2>历年真题与模拟自测题库</h2>
+        <p>收录 4 套本部/联考期末回忆卷（59 题）、3 套模拟试题（63 题）与 2 套随堂小测（15 题），全部配参考答案、自动判题与错题本。</p>
+        <ul class="ec-list">
+          <li>每题配有绿标直链，点击直接跳转并原地展开图谱对应考点</li>
+          <li>内置第 6/7 章超纲题提醒，紧扣前 5 章期末考纲不跑偏</li>
+          <li>支持按题型/错题/超纲筛选，作答进度自动本地保存</li>
+        </ul>
+        <span class="ec-cta">开始刷题自测 →</span>
+      </a>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-box">
+        <h3>1. 推荐复习路径</h3>
+        <p>先在图谱「展开到主概念」建立全局框架，再切到自测库刷历年联考/模拟卷；遇到卡壳题直接点绿标跳回图谱看口诀与细化分支。</p>
+      </div>
+      <div class="info-box">
+        <h3>2. 纯离线与数据存储</h3>
+        <p>所有页面零外链，下载仓库后双击 <code>index.html</code> 即可离线使用。刷题记录、错题本和图谱修改保存在浏览器本地，图谱支持一键导出备份。</p>
+      </div>
+      <div class="info-box">
+        <h3>3. 多端体验说明</h3>
+        <p>电脑端侧栏固定便于切卷，手机端自动切换为顶部下拉选卷条；知识图谱在 iPad / 手机上支持单指拖拽与双指捏合缩放。</p>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>免责声明与来源说明：</strong>本项目所整理的全部原始资料均来自<strong>哈威文件空间</strong>，作者仅做结构化梳理与网页化整理，难免有所疏漏，仅供课程学习交流参考，请以最新官方教材与授课教师要求为准。2024 秋季联考原回忆卷中标注无答案的题目已对照教材补全参考解析并在题下注明；涉及教材第六、七章的超纲题目均已显式标出。
+    </div>
+
+    <footer>
+      <span>HITWH 马克思主义基本原理 · 开源复习工具包</span>
+      <span>MIT License · 欢迎反馈勘误与补充</span>
+    </footer>
+  </div>
+
+<script>
+const THEME_KEY = 'study_theme';
+function applyTheme(dark) {
+  document.body.classList.toggle('darkroom', dark);
+  document.getElementById('themeToggle').textContent = dark ? '亮色模式' : '暗室模式';
+}
+let isDark = false;
+try { isDark = localStorage.getItem(THEME_KEY) === 'dark'; } catch (e) {}
+applyTheme(isDark);
+document.getElementById('themeToggle').addEventListener('click', () => {
+  isDark = !isDark;
+  applyTheme(isDark);
+  try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+});
+</script>
+</body>
+</html>

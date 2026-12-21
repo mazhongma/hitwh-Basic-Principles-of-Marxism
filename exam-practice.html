@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="est-time" content="约 180 分钟">
+<title>历年期末试题与模拟题自测题库（4套真题+2套小测+3套模拟） · 马克思主义基本原理</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-subtle: #f7f8fa;
+    --bg-elev: #ffffff;
+    --border: #e6e8ec;
+    --border-strong: #cfd5df;
+    --ink: #111318;
+    --ink-2: #374151;
+    --ink-muted: #6b7280;
+    --ink-faint: #9ca3af;
+
+    --accent: #1d4ed8;
+    --accent-soft: #eff4ff;
+    --accent-line: rgba(29, 78, 216, 0.25);
+
+    --must-ink: #b91c1c;
+    --must-bg: #fef2f2;
+    --focus-ink: #b45309;
+    --focus-bg: #fffbeb;
+    --info-ink: #475569;
+    --info-bg: #f1f5f9;
+    --ok-ink: #047857;
+    --ok-bg: #ecfdf5;
+    --ok-bd: #a7f3d0;
+    --wrong-ink: #dc2626;
+    --wrong-bg: #fef2f2;
+    --wrong-bd: #fecaca;
+    --star-ink: #d97706;
+    --star-bg: #fffbeb;
+    --star-bd: #fde68a;
+    --miss-ink: #be123c;
+    --miss-bg: #fff1f2;
+    --miss-bd: #fecdd3;
+    --oos-ink: #7c3aed;
+    --oos-bg: #f5f3ff;
+    --oos-bd: #ddd6fe;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  body.darkroom {
+    --bg: #0b0d12;
+    --bg-subtle: #11151e;
+    --bg-elev: #151b26;
+    --border: #1e2532;
+    --border-strong: #2d3748;
+    --ink: #f1f5f9;
+    --ink-2: #cbd5e1;
+    --ink-muted: #8b95a7;
+    --ink-faint: #64748b;
+
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.13);
+    --accent-line: rgba(96, 165, 250, 0.3);
+
+    --must-ink: #fca5a5;
+    --must-bg: rgba(239, 68, 68, 0.14);
+    --focus-ink: #fcd34d;
+    --focus-bg: rgba(245, 158, 11, 0.14);
+    --info-ink: #94a3b8;
+    --info-bg: rgba(148, 163, 184, 0.12);
+    --ok-ink: #34d399;
+    --ok-bg: rgba(16, 185, 129, 0.14);
+    --ok-bd: rgba(16, 185, 129, 0.35);
+    --wrong-ink: #f87171;
+    --wrong-bg: rgba(239, 68, 68, 0.14);
+    --wrong-bd: rgba(239, 68, 68, 0.35);
+    --star-ink: #fbbf24;
+    --star-bg: rgba(245, 158, 11, 0.16);
+    --star-bd: rgba(245, 158, 11, 0.4);
+    --miss-ink: #fb7185;
+    --miss-bg: rgba(244, 63, 94, 0.14);
+    --miss-bd: rgba(244, 63, 94, 0.38);
+    --oos-ink: #c084fc;
+    --oos-bg: rgba(168, 85, 247, 0.14);
+    --oos-bd: rgba(192, 132, 252, 0.38);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    max-width: 100%;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .shell {
+    display: block;
+    padding-left: 280px;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  /* Left Navigation Rail */
+  .rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    height: 100dvh;
+    border-right: 1px solid var(--border);
+    background: var(--bg-subtle);
+    padding: 20px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 20;
+  }
+  .rail-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .rail-home:hover { border-color: var(--accent); color: var(--accent); }
+  .rail-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .rail-course {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .mode-switch {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .mode-switch:hover { border-color: var(--accent); color: var(--accent); }
+  .rail-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    margin: 0 0 2px;
+    color: var(--ink);
+  }
+  .rail-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+  }
+
+  .wb-nav-btn, .gap-nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .wb-nav-btn {
+    border: 1px solid var(--star-bd);
+    background: var(--star-bg);
+    color: var(--star-ink);
+  }
+  .wb-nav-btn.active {
+    background: var(--star-ink);
+    color: #ffffff;
+    border-color: var(--star-ink);
+  }
+  .gap-nav-btn {
+    border: 1px solid var(--miss-bd);
+    background: var(--miss-bg);
+    color: var(--miss-ink);
+    margin-bottom: 14px;
+  }
+  .gap-nav-btn.active {
+    background: var(--miss-ink);
+    color: #ffffff;
+    border-color: var(--miss-ink);
+  }
+  .wb-nav-btn:hover, .gap-nav-btn:hover { transform: translateY(-1px); }
+  body.darkroom .wb-nav-btn.active,
+  body.darkroom .gap-nav-btn.active { color: #0b0d12; }
+  .wb-count {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.08);
+  }
+  .wb-nav-btn.active .wb-count,
+  .gap-nav-btn.active .wb-count { background: rgba(255, 255, 255, 0.25); }
+
+  .kg-link-rail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 12px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px dashed var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .kg-link-rail:hover { border-style: solid; }
+
+  .nav-group-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    margin: 8px 0 6px;
+  }
+  .paper-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .paper-nav-btn {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 8px 11px;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .paper-nav-btn:hover { border-color: var(--accent); }
+  .paper-nav-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .pn-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .pn-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .paper-nav-btn.active .pn-title { color: var(--accent); }
+  .campus-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--info-bg);
+    color: var(--info-ink);
+  }
+  .campus-lk { background: var(--accent-soft); color: var(--accent); }
+  .campus-qz { background: var(--focus-bg); color: var(--focus-ink); }
+  .campus-mk { background: var(--ok-bg); color: var(--ok-ink); }
+  .pn-meta {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .rail-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  /* Main Area */
+  .main {
+    padding: 28px 34px 70px;
+    max-width: 960px;
+    width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+  }
+
+  .mobile-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    width: 100%;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+    gap: 6px;
+    align-items: center;
+  }
+  .mobile-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 0;
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .mobile-bar .mode-switch,
+  .mobile-bar .rail-home {
+    flex-shrink: 0;
+    margin-bottom: 0;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .masthead {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+  }
+  .masthead h1 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .masthead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .notice-banner {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 7px;
+    background: var(--info-bg);
+    color: var(--ink-2);
+    font-size: 13px;
+    border-left: 3.5px solid var(--accent);
+  }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 10px 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .filter-pills, .action-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill-btn, .act-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .pill-btn:hover, .act-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .pill-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  body.darkroom .pill-btn.active { color: #0b0d12; }
+  .pill-btn.pill-gap {
+    border-color: var(--miss-bd);
+    color: var(--miss-ink);
+    background: var(--miss-bg);
+  }
+  .pill-btn.pill-gap.active {
+    background: var(--miss-ink);
+    color: #ffffff;
+    border-color: var(--miss-ink);
+  }
+  .act-danger:hover { border-color: var(--wrong-ink); color: var(--wrong-ink); }
+
+  /* Section Headers */
+  .sec-group {
+    margin-bottom: 26px;
+  }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .sec-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  /* Question Card */
+  .q-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 15px 17px;
+    margin-bottom: 14px;
+    transition: border-color 0.15s;
+  }
+  .q-card.in-wb {
+    border-color: var(--star-bd);
+    box-shadow: inset 3px 0 0 var(--star-ink);
+  }
+  .q-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .q-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .q-code {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .q-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 1.5px 7px;
+    border-radius: 5px;
+    background: var(--info-bg);
+    color: var(--info-ink);
+  }
+  .q-tag-multi { background: var(--focus-bg); color: var(--focus-ink); }
+  .q-source-tag { background: var(--accent-soft); color: var(--accent); }
+  .q-status-covered { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-bd); }
+  .q-status-partial { background: var(--focus-bg); color: var(--focus-ink); border: 1px solid var(--star-bd); }
+  .q-status-missing { background: var(--miss-bg); color: var(--miss-ink); border: 1px solid var(--miss-bd); }
+  .q-status-oos { background: var(--oos-bg); color: var(--oos-ink); border: 1px solid var(--oos-bd); }
+
+  .wrong-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.14s;
+  }
+  .wrong-btn:hover { border-color: var(--star-ink); color: var(--star-ink); }
+  .wrong-btn.active {
+    background: var(--star-bg);
+    color: var(--star-ink);
+    border-color: var(--star-bd);
+  }
+
+  /* 知识图谱关联栏 */
+  .kg-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .kg-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2.5px 9px;
+    border-radius: 6px;
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-bd);
+    color: var(--ok-ink);
+    text-decoration: none;
+    transition: transform 0.12s, filter 0.12s;
+  }
+  .kg-link-pill:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.96);
+  }
+
+  .q-stem {
+    color: var(--ink);
+    font-size: 15.2px;
+    line-height: 1.78;
+    margin-bottom: 11px;
+    font-weight: 500;
+  }
+
+  /* Options */
+  .opts-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    margin-bottom: 11px;
+  }
+  .opts-grid.two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .opt-btn {
+    appearance: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    text-align: left;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: border-color 0.14s, background-color 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-letter {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 13px;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--info-bg);
+    color: var(--ink-2);
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .opt-btn.selected .opt-letter {
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .opt-btn.correct {
+    border-color: var(--ok-bd);
+    background: var(--ok-bg);
+  }
+  .opt-btn.correct .opt-letter {
+    background: var(--ok-ink);
+    color: #ffffff;
+  }
+  .opt-btn.wrong {
+    border-color: var(--wrong-bd);
+    background: var(--wrong-bg);
+  }
+  .opt-btn.wrong .opt-letter {
+    background: var(--wrong-ink);
+    color: #ffffff;
+  }
+  body.darkroom .opt-btn.correct .opt-letter,
+  body.darkroom .opt-btn.wrong .opt-letter,
+  body.darkroom .opt-btn.selected .opt-letter {
+    color: #0b0d12;
+  }
+
+  .q-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .reveal-btn, .check-btn, .reset-q-btn {
+    appearance: none;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .reveal-btn:hover, .check-btn:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+  body.darkroom .reveal-btn:hover,
+  body.darkroom .check-btn:hover { color: #0b0d12; }
+  .reset-q-btn {
+    border-color: var(--border-strong);
+    background: var(--bg);
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .reset-q-btn:hover { color: var(--ink); border-color: var(--ink-muted); }
+
+  .judge-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .judge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .judge-bad { background: var(--wrong-bg); color: var(--wrong-ink); }
+
+  /* 超纲醒目说明框 */
+  .kg-gap-box {
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+  .kg-gap-box.type-partial {
+    background: var(--focus-bg);
+    border: 1px solid var(--star-bd);
+    border-left: 3.5px solid var(--star-ink);
+    color: var(--ink);
+  }
+  .kg-gap-box.type-missing {
+    background: var(--miss-bg);
+    border: 1px solid var(--miss-bd);
+    border-left: 3.5px solid var(--miss-ink);
+    color: var(--ink);
+  }
+  .kg-gap-box.type-out_of_scope {
+    background: var(--oos-bg);
+    border: 1px solid var(--oos-bd);
+    border-left: 3.5px solid var(--oos-ink);
+    color: var(--ink);
+  }
+  .kg-gap-head {
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+  .type-partial .kg-gap-head { color: var(--focus-ink); }
+  .type-missing .kg-gap-head { color: var(--miss-ink); }
+  .type-out_of_scope .kg-gap-head { color: var(--oos-ink); }
+
+  /* Answer Drawer */
+  .ans-drawer {
+    display: none;
+    margin-top: 11px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--ok-ink);
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+  .ans-drawer.open { display: block; }
+  .ans-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ok-ink);
+    margin-bottom: 4px;
+  }
+  .ans-drawer p { margin: 4px 0; }
+
+  .flaw-note {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    background: var(--bg-subtle);
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 900px) {
+    .shell { display: block; padding-left: 0; }
+    .rail { display: none; }
+    .mobile-bar { display: flex; }
+    .main { padding: 16px 12px 56px; }
+    .masthead h1 { font-size: 18px; }
+    .opts-grid.two-col { grid-template-columns: 1fr; }
+    .q-card { padding: 12px 13px; }
+  }
+</style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <a class="rail-home" href="./index.html">← 首页</a>
+    <select class="mobile-select" id="mobilePaperSelect" aria-label="切换试卷"></select>
+    <button class="mode-switch" id="mobileWbBtn" type="button">★ 错题</button>
+    <button class="mode-switch" id="mobileThemeToggle" type="button">暗室模式</button>
+  </div>
+
+  <div class="shell">
+    <aside class="rail">
+      <a class="rail-home" href="./index.html">← 返回首页</a>
+      <div class="rail-meta">
+        <span class="rail-course">MARXISM · 历年真题</span>
+        <button class="mode-switch" id="themeToggle" type="button">暗室模式</button>
+      </div>
+      <h1 class="rail-title">马原真题与模拟自测库</h1>
+      <p class="rail-sub">考纲范围：导论—第五章 · 共 137 题</p>
+
+      <a class="kg-link-rail" href="./knowledge-graph.html" target="_blank">🗺 打开知识图谱（概念重构） ↗</a>
+
+      <button class="wb-nav-btn" id="wrongBookNav" type="button">
+        <span>★ 我的错题本</span>
+        <span class="wb-count" id="wbCountNav">0 题</span>
+      </button>
+
+      <button class="gap-nav-btn" id="gapBookNav" type="button">
+        <span>⛔ 超纲题汇总（第6/7章）</span>
+        <span class="wb-count" id="gapCountNav">0 题</span>
+      </button>
+
+      <div class="nav-group-label">历年期末真题（联考 / 本部 · 4 套）</div>
+      <div class="paper-nav-list" id="examNavList"></div>
+
+      <div class="nav-group-label" style="margin-top:12px;">模拟试题（一至三 · 3 套）</div>
+      <div class="paper-nav-list" id="mockNavList"></div>
+
+      <div class="nav-group-label" style="margin-top:12px;">同期课堂小测（单独分组 · 2 套）</div>
+      <div class="paper-nav-list" id="quizNavList"></div>
+
+      <div class="rail-foot">
+        收录 <strong>4 套</strong>期末卷（59 题）+ <strong>3 套</strong>模拟题（63 题）+ <strong>2 套</strong>课堂小测（15 题）。<br>
+        每题均直连<strong>概念重构知识图谱</strong>（点击绿标展开对应考点卡片）；第 6/7 章超纲题已显式标出。<br>
+        所有资料全部来自哈威文件空间，作者仅做整理，难免有所疏漏。
+      </div>
+    </aside>
+
+    <main class="main" id="mainArea"></main>
+  </div>
+
+<script>
+const PAPERS = [{"id":"2025-fall-lk","group":"exam","shortTitle":"2025 秋 · 联考","title":"哈尔滨工业大学 2025 年秋季学期 马克思主义基本原理 期末考试（联考）","campus":"联考","year":2025,"meta":"联考回忆版（含详细答案） | 单选10 + 多选5 + 简答3 + 辨析2 + 论述1","notice":"来源：回忆版（综合两个回忆版本整理，由 Alan 编辑，原卷附详细答案）。本卷第 1 题部分选项涉及第六章（科学社会主义），已按前 5 章考纲标明超纲提示。","sections":[{"name":"一、单选题（共 10 题，每道 1 分）","items":[{"id":"2025-lk-1","num":"1","type":"single","score":"1分","stem":"2025年7月25日至26日，中国科学社会主义学会年会在贵阳召开。假如你是一位记者，对该年会的成功举办进行报道，准备围绕科学社会主义的发展撰写一篇评论文章，下列说法能够在文章中出现的是","answerHtml":"<p><strong>（A）<\/strong><\/p><p>1848年2月《共产党宣言》的发表标志着科学社会主义的诞生。B 错误：十月革命实现了从理论到现实的飞跃；C 错误：社会主义终将代替资本主义是不可逆转的；D 错误：二战后多国走上社会主义道路，实现了从一国到多国的发展。<\/p>","kgStatus":"out_of_scope","kgRefs":["c-intro-mark"],"opts":["《共产党宣言》的发表，标志着科学社会主义的诞生","巴黎公社实现了科学社会主义从理论、运动到实践、制度的伟大跨越","苏联解体、东欧剧变，社会主义发展的曲折动摇了共产主义信念","苏联的建立标志着社会主义从一国到多国的飞跃"],"ans":[0],"kgGapNote":"超纲提示：本课程考纲范围为【导论—第五章】。本题正确项 A（《共产党宣言》1848年发表标志着科学社会主义诞生）在导论考纲范围内；但干扰项 B（十月革命历史跨越）、C（苏东剧变与必然性）、D（从一国到多国发展）均属于教材第六章「社会主义的发展及其规律」，不在前 5 章考纲范围内。"},{"id":"2025-lk-2","num":"2","type":"single","score":"1分","stem":"下列说法中能体现唯物主义和唯心主义的分歧的是","answerHtml":"<p><strong>（A）<\/strong><\/p><p>“气者，理之依也”是古代朴素唯物主义（意识依赖于物质），“理生万物”是客观唯心主义（意识决定物质）。B 两者都是唯心主义（客观唯心与主观唯心）；C 两者都是主观唯心主义；D 荀子两句话都是唯物主义。<\/p>","kgStatus":"covered","kgRefs":["s-prob-1-ex","c-phil-prob"],"opts":["“气者，理之依也”与“理生万物”","“生死由命，富贵在天”与“物是观念的集合”","“我思故我在”与“心外无物”","“天地之变，阴阳之化”与“天地合而万物生，阴阳接而变化起”"],"ans":[0]},{"id":"2025-lk-3","num":"3","type":"single","score":"1分","stem":"习近平总书记在2022年春季学期中央党校中青年干部培训班开班式上强调，守住拒腐防变防线，正心明道、怀德自重，勤掸“思想尘”、多思“贪欲害”、常破“心中贼”，以内无妄思保证外无妄动。材料蕴含的哲学道理是","answerHtml":"<p><strong>（C）<\/strong><\/p><p>“正心明道”等强调通过端正思想（意识）来防止行为（物质活动）上的错误，体现意识对物质的能动反作用。D 错误：材料只强调了改造主观世界，未提及改造客观世界。<\/p>","kgStatus":"covered","kgRefs":["c-cons-rel","c-cons-act"],"opts":["世界的统一性在于它的物质性","做事情任何时候都不能超过度","意识对物质具有能动的反作用","在改造主观世界的同时改造客观世界"],"ans":[2]},{"id":"2025-lk-4","num":"4","type":"single","score":"1分","stem":"2024年11月17日，我国自主设计建造的首艘大型钻探船“梦想”号海试入列，但当前我国深海工程关键技术仍存“卡脖子”问题。中国科技人员秉持自信自强的精神与使命担当，持续突破技术难关。以下观点正确的是","answerHtml":"<p><strong>（C）<\/strong><\/p><p>认识具有反复性，受到技术等多种条件限制。A 错误：应是“实践、认识、再实践、再认识”（起点是实践）；B 错误：认识运动是波浪式前进或螺旋式上升，非圆圈式循环；D 错误：追求真理是无限过程，没有“终极理论”。<\/p>","kgStatus":"covered","kgRefs":["c-leap-law"],"opts":["对深海的正确认识要经历认识、实践、再认识多次反复才能完成","认识运动是圆圈式的循环运动，随实践发展迈上深海事业新台阶","认识具有反复性，需要不断攻克技术难题以推进深海事业的发展","追求真理的最终目的是形成终极理论，标志着深海探索过程的圆满结束"],"ans":[2]},{"id":"2025-lk-5","num":"5","type":"single","score":"1分","stem":"在“天宫课堂”中，乒乓球并没有像在地面上一样浮在水面上，而是停留在了水中。王亚平解释：“浮力是随重力产生的。在太空失重环境下，浮力几乎消失。”上述材料说明","answerHtml":"<p><strong>（C）<\/strong><\/p><p>通过太空实验（实践）验证了“浮力随重力产生”这一真理。A 错误：真理源于实践；B 易错：虽然不同环境下现象不同，但真理本身未变，是在不同条件下表现不同现象；D 错误：物质世界是可知的。<\/p>","kgStatus":"covered","kgRefs":["c-tr-prf","c-tr-det"],"opts":["真理的获得往往源于合理的好奇心","真理是相对的，有条件的","实践作为检验真理标准具有确定性","物质世界是可知性和不可知性的统一"],"ans":[2]},{"id":"2025-lk-6","num":"6","type":"single","score":"1分","stem":"日本前首相鸠山由纪夫引用孔子名言“过则勿惮改”对高市早苗涉华错误言论进行劝诫，韩国驻华大使引用《周易》中“二人同心，其利断金”评价韩中合作。下列说法正确的是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>A 错误：社会存在决定社会意识；C 错误：价值评价有客观评价标准（是否遵循社会发展客观规律、是否符合人民群众根本利益）；D 错误：价值观差异还受政治立场、经济利益等因素影响。<\/p>","kgStatus":"covered","kgRefs":["s-val-judge","c-val-core"],"opts":["价值观作为社会意识，决定着社会存在的发展方向","价值判断是价值选择的基础，正确的价值判断必须遵循社会发展的客观规律","价值选择具有主体差异性，因此没有客观的评价标准","价值观的差异仅源于文化背景的不同，与政治立场无关"],"ans":[1]},{"id":"2025-lk-7","num":"7","type":"single","score":"1分","stem":"“十五五”时期要继续以推动高质量发展为主题，把因地制宜发展新质生产力摆在更加突出的战略位置。因地制宜发展新质生产力，是因为","answerHtml":"<p><strong>（C）<\/strong><\/p><p>生产力是社会发展的最终决定力量，所以要发展新质生产力。A 和 B 虽然表述正确但与题干“为什么大力发展生产力”不构成直接因果关系；D 材料未涉及上层建筑。<\/p>","kgStatus":"covered","kgRefs":["c-bm-pf","c-bm-pfpr"],"opts":["生产关系要适应生产力状况","上层建筑要适应经济基础状况","生产力是社会发展的最终决定力量","经济基础决定上层建筑"],"ans":[2]},{"id":"2025-lk-8","num":"8","type":"single","score":"1分","stem":"英国资产阶级革命建立君主立宪制；法国大革命确立民主共和制；美国独立战争建立资本主义制度；普鲁士王朝战争使德国转变为资本主义社会；日本明治维新建立君主立宪的资本主义制度。由此可以推测出","answerHtml":"<p><strong>（A）<\/strong><\/p><p>各国发展与更替方式具有多样性，没有任何国家或地区发展的历史进程是一模一样的。B 错误：物质生产方式（生产力与生产关系矛盾）决定社会形态更替；C 错误：统一性通过多样性表现出来（选项说反）；D 错误：美国未经历典型封建社会直接建立资本主义。<\/p>","kgStatus":"covered","kgRefs":["c-bm-form"],"opts":["没有任何国家或地区发展的历史进程是一模一样的","社会主要矛盾是社会形态形成和更替的决定性力量","人类社会发展历史进程的多样性通过统一性体现出来","每个国家社会形态的更替都需要经历封建社会到资本主义社会的过程"],"ans":[0]},{"id":"2025-lk-9","num":"9","type":"single","score":"1分","stem":"马克思、恩格斯指出“历史活动是群众的事业”。百年来，人民群众是抗击敌寇的“铜墙铁壁”，是社会主义革命和建设的“铁人”“螺丝钉”，是改革开放的“开路者”“拓荒牛”，是新时代的“奋斗者”“追梦人”。这表明","answerHtml":"<p><strong>（B）<\/strong><\/p><p>人民群众的总体意愿和行动代表历史发展方向，人民群众的社会实践最终决定历史发展的结局。A 混淆“人民群众的历史人物”；C“只要……就没有办不到”过于绝对（受客观规律与历史条件制约）；D 人民群众不能随意决定社会形态。<\/p>","kgStatus":"covered","kgRefs":["c-ms-role"],"opts":["人民群众的历史人物决定历史发展的方向","人民群众的社会实践最终决定历史发展的结局","只要发挥人民群众的力量就没有办不到的事情","人民群众决定社会形态"],"ans":[1]},{"id":"2025-lk-10","num":"10","type":"single","score":"1分","stem":"下列不属于经济全球化表现的是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>经济全球化的表现包括生产全球化、贸易全球化、金融全球化。跨国公司为经济全球化提供企业组织形式（属于动因之一），但本身不是经济全球化的表现。<\/p>","kgStatus":"covered","kgRefs":["s-glb-1","c-mn-glb"],"opts":["贸易全球化","跨国公司全球化","金融全球化","生产全球化"],"ans":[1]}]},{"name":"二、多选题（共 5 题，每道 2 分）","items":[{"id":"2025-lk-11","num":"11","type":"multi","score":"2分","stem":"克拉底鲁说“人一次也不能踏进同一条河”，僧肇说“野马飘鼓而不动”。这两种观点","answerHtml":"<p><strong>（BC）<\/strong><\/p><p>“人一次也不能踏进同一条河”否认相对静止，导致相对主义和诡辩论；“野马飘鼓而不动”只承认绝对静止而否认运动，是形而上学不变论。两者都割裂了运动与静止的统一（A 错：前者夸大运动；D 错：后者否认运动）。<\/p>","kgStatus":"covered","kgRefs":["s-rs-2","c-mat-rest"],"opts":["都否认了物质是运动的物质","前者是相对主义，后者是形而上学不变论","都割裂了运动和静止的统一","都片面夸大了运动的绝对性"],"ans":[1,2]},{"id":"2025-lk-12","num":"12","type":"multi","score":"2分","stem":"读懂中国经济，一定要读懂它的坚韧。坚韧是什么？是咬定青山不放松，定下目标，就奔着它去；是遇到阻力和困难时，不惶惑、不退却，逢山开路、遇水架桥；是既善于在关键时刻完成“短跑”冲刺，也有着“跑马拉松”的绵绵定力，把长期主义融入创新与创造。下列对材料解读正确的是","answerHtml":"<p><strong>（AC）<\/strong><\/p><p>B 注意（按原回忆卷解析）：原题选项或完整表述侧重量变达到“一定程度”及抓住时机促成质变的区别（本回忆选项 B 存在表述细节陷阱）；D 错误：“新的事物”不一定是“新事物”，判断新旧事物不在于形式和出现时间新旧，而在于是否符合历史前进方向。<\/p>","kgStatus":"covered","kgRefs":["c-qty-rel","c-neg-law","c-dev-new"],"opts":["量变是质变的前提条件，通过长期的量变积累能实现经济的质变","量变达到一定程度会引起质变，关键时刻要抓住机遇才能完成“短跑”冲刺","看到事物发展道路的曲折性，遇到阻力时勇敢地面对挫折与考验","新的事物具有远大发展前途，定下目标要在主动识变中动态调整"],"ans":[0,2],"flawNote":"注：原回忆版注明答案为 AC（原注：B 项在考场原卷表述可能缺少“促成质变/一定程度”条件或与题干侧重不符；D 错在“新的事物”混淆“新事物”）。此处严格保留原卷答案 AC 与解析。"},{"id":"2025-lk-13","num":"13","type":"multi","score":"2分","stem":"在甘肃皋兰的“世界第一古梨园”中有一棵407岁的古梨树，2016年因小孩玩火引燃古树，古树被烧得只剩下树皮。但古树不但没死，每年还能结果子。植物学家通过解剖实验揭秘了这种现象：“木质部导管，韧皮部筛管。筛管活细胞，导管死细胞。”这说明","answerHtml":"<p><strong>（AB）<\/strong><\/p><p>C 错误：不表现为现象的本质不存在（任何本质都要通过一定现象表现出来）；D 错误：真象从正面直接表现本质，假象则是从反面歪曲地表现本质。<\/p>","kgStatus":"covered","kgRefs":["s-cat-2","c-cat-5"],"opts":["本质深藏于事物的内部，只有通过理性思维才能把握","现象的存在和变化归根到底依赖于本质","存在着不表现为现象的本质","一切现象都是从正面直接地表现本质"],"ans":[0,1]},{"id":"2025-lk-14","num":"14","type":"multi","score":"2分","stem":"认识的根本任务是经过感性认识上升到理性认识，透过现象抓住事物的本质和规律。感性认识和理性认识的根本区别在于","answerHtml":"<p><strong>（CD）<\/strong><\/p><p>A 和 B 错误：无论感性认识还是理性认识，其唯一来源都是社会实践（不能把科学实验或抽象思维当作来源）。<\/p>","kgStatus":"covered","kgRefs":["c-leap-1"],"opts":["感性认识来源于社会实践，理性认识则来源于抽象思维","感性认识产生于日常生活，理性认识则产生于科学实验","感性认识反映事物的现象，理性认识则反映事物的本质","感性认识是认识的初级阶段，理性认识是认识的高级阶段"],"ans":[2,3]},{"id":"2025-lk-15","num":"15","type":"multi","score":"2分","stem":"剩余价值生产有两种形式：绝对剩余价值和相对剩余价值。下列举措中能提高相对剩余价值的是","answerHtml":"<p><strong>（BD）<\/strong><\/p><p>绝对剩余价值通过延长工作时间或提高劳动强度增加；相对剩余价值是在工作日长度不变条件下，通过提高社会劳动生产率、缩短必要劳动时间来相对延长剩余劳动时间。更新机器和引入新技术均可提高劳动生产率。<\/p>","kgStatus":"covered","kgRefs":["s-sv-rel","c-sv-core"],"opts":["增加劳动力","更新机器","增加劳动时间","引入新技术"],"ans":[1,3]}]},{"name":"三、简答题","items":[{"id":"2025-lk-sa1","num":"简答 1","type":"subj","score":"简答","stem":"矛盾普遍性原理和特殊性原理的辩证关系和方法论意义","answerHtml":"<p>（1）<strong>矛盾的普遍性<\/strong>：矛盾存在于一切事物中（无处不在），存在于一切事物发展过程的始终（无时不有），事物始终在矛盾中运动。<\/p><p>（2）<strong>矛盾的特殊性<\/strong>：具体事物的矛盾及每一个矛盾的各个方面在发展的不同阶段上各有其特点。矛盾的特殊性决定了事物的不同性质。<\/p><p>（3）<strong>辩证统一关系<\/strong>：矛盾的共性（普遍性）是无条件的、绝对的，矛盾的个性（特殊性）是有条件的、相对的。任何现实存在的事物的矛盾都是共性和个性的有机统一，共性寓于个性之中，没有离开个性的共性，也没有离开共性的个性。<\/p><p>（4）<strong>精髓与认识方法<\/strong>：矛盾的共性和个性、绝对和相对的道理，是关于事物矛盾问题的精髓，是正确理解矛盾学说的关键。人的认识的一般规律就是由认识个别上升到认识一般，再由认识一般到认识个别的辩证发展过程。<\/p><p>（5）<strong>现实方法论意义<\/strong>：是马克思主义基本原理同各国实际相结合的哲学基础。中国共产党坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合，不断推进马克思主义中国化时代化。<\/p>","kgStatus":"covered","kgRefs":["c-ctr-us","c-ctr-ess"]},{"id":"2025-lk-sa2","num":"简答 2","type":"subj","score":"简答","stem":"简述真理问题上的辩证法","answerHtml":"<p><strong>总<\/strong>：真理是一个过程，就真理的发展过程以及人们对它的认识和掌握程度来说，真理既具有绝对性，又具有相对性，它们是同一客观真理的两种属性，这是真理问题上的辩证法。<\/p><p>（1）<strong>真理的绝对性<\/strong>：指真理主客观统一的确定性和发展的无限性。①任何真理都标志着主观与客观的符合，都包含着不依赖于人和人的意识的客观内容，都同谬误有原则的界限，这是绝对的、无条件的；②人类认识按其本性来说，能够正确认识无限发展着的物质世界，认识每前进一步都是对无限发展着的物质世界的接近。<\/p><p>（2）<strong>真理的相对性<\/strong>：指人们在一定条件下对客观事物及其本质和发展规律的正确认识总是有限度的、不完善的，任何真理都只能是主观对客观事物近似正确即相对正确的反映。①从客观世界整体看，任何真理都只是对某一阶段、某一部分的正确认识，认识有待扩展；②就特定事物而言，任何真理都只是对客观对象的一定方面、一定层次和一定程度的正确认识，认识有待深化。<\/p><p>（3）<strong>辩证统一关系<\/strong>：①相互依存，任何真理都既是绝对的又是相对的；②相互包含，真理的绝对性通过相对性表现出来，任何真理的相对性之中都包含着真理绝对性的颗粒（不可倒置）；③从发展上看，任何真理性认识都是由相对性向绝对性转化过程中的一个环节（只能是从相对到绝对，不可倒置）。<\/p>","kgStatus":"covered","kgRefs":["c-tr-ar"]},{"id":"2025-lk-sa3","num":"简答 3","type":"subj","score":"简答","stem":"商品价值的质的规定性和量的规定性","answerHtml":"<p><strong>商品价值的质的规定性<\/strong>：商品的价值是凝结在商品中的无差别的一般人类劳动。<\/p><p><strong>商品价值的量的规定性<\/strong>：商品价值的量是由劳动者生产商品所耗费的劳动量决定的，社会必要劳动时间决定商品价值量。<\/p>","kgStatus":"covered","kgRefs":["c-gd-two","c-vl-qty"]}]},{"name":"四、辨析题","items":[{"id":"2025-lk-tf1","num":"辨析 1","type":"subj","score":"辨析","stem":"唯物辩证法认为，人的知识离不开直接经验，所以人的所有知识都来自直接经验。","answerHtml":"<p><strong>该观点是错误的（且前提应为辩证唯物主义认识论）。<\/strong><\/p><p>①实践是认识的来源。认识的内容是在实践活动的基础上产生和发展的，一切真知归根到底都是从直接经验发源的。<\/p><p>②一个人知识的获得，不外直接经验和间接经验两部分。就知识的本源来说，任何知识都不能离开直接经验。<\/p><p>③但是，这并不意味着一个人事事都必须靠直接经验，事实上一个人的多数知识还是来自间接经验，是从书本和传授中得来的。直接经验与间接经验是“源”与“流”的关系。<\/p><p>④从根本上说，实践是认识的源头活水，既要认真学习书本知识，又要积极投身社会实践。<\/p>","kgStatus":"covered","kgRefs":["s-pd-exp","c-pr-dec"]},{"id":"2025-lk-tf2","num":"辨析 2","type":"subj","score":"辨析","stem":"按照规律办事，成功随之而来。","answerHtml":"<p><strong>该观点是错误的（片面的）。<\/strong><\/p><p>①尊重客观规律是正确发挥主观能动性的前提。规律是事物变化发展过程中固有的内在的、本质的、必然的联系，只有认识和遵循客观规律才能正确行动。<\/p><p>②但是仅仅有规律或消极按规律顺从还不够，只有充分发挥人的主观能动性（如周密调研、制定条件、克服困难与坚持实践），才能正确认识和利用客观规律，在物质条件具备下实现预期成功。<\/p><p>③此外，人的实践还受一定社会历史条件和物质条件的制约（即使按规律办事也可能经历曲折）。尊重客观规律性与发挥主观能动性是辩证统一的，实践是二者统一的基础。<\/p>","kgStatus":"covered","kgRefs":["c-law-subj","c-law-cond"]}]},{"name":"五、论述题","items":[{"id":"2025-lk-es1","num":"论述 1","type":"subj","score":"论述","stem":"根据社会存在和社会意识的辩证关系原理的方法论，解释“国潮”热（国货、国风热）的原因及意义。","answerHtml":"<p><strong>基本原理<\/strong>：社会存在决定社会意识，社会意识对社会存在具有反作用，社会意识具有相对独立性。<\/p><p><strong>（1）“国潮”热兴起的原因（社会存在决定社会意识）<\/strong>：中国经济快速发展、综合国力显著增强、人民生活水平提高，提供了坚实物质基础；中国品牌在技术创新、质量、设计上进步显著；国家对传统文化保护与传承力度加大。这些社会存在的变化促使人们对国货与国风产生新的认同与消费倾向。<\/p><p><strong>（2）“国潮”热的意义（社会意识对社会存在的能动反作用）<\/strong>：①文化层面，有助于增强民族凝聚力和文化自信，推动中华优秀传统文化创造性转化、创新性发展；②经济层面，促进国货品牌崛起与创新升级，扩大内需并提升中国品牌国际竞争力。<\/p><p><strong>（3）体现社会意识的相对独立性<\/strong>：传统文化具有历史继承性，当代审美的国潮理念又在一定程度上引领消费风尚，推动更多企业与设计师关注文化传承并创新发展，促进社会文化与产业进步。<\/p>","kgStatus":"covered","kgRefs":["c-hs-rel","c-hs-ind"]}]}]},{"id":"2024-fall-lk","group":"exam","shortTitle":"2024 秋 · 联考","title":"哈尔滨工业大学 2024 年秋季学期 马克思主义基本原理 期末考试（联考）","campus":"联考","year":2024,"meta":"联考回忆版（23级） | 满分 70 分 · 120 分钟 | 单选10 + 多选5 + 简答3 + 辨析2 + 论述1","notice":"来源：HITSZ 23级回忆版（注：从2024年开始，本课程与本部联考）。本卷全部 21 题在原 PDF 中均标注「答案：无」，此处已依据马原教材及本课程考纲逐题补全参考答案与详尽解析（每题均有透明标注）。","sections":[{"name":"一、单选题（每题 1 分，共 10 分）","items":[{"id":"2024-lk-1","num":"1","type":"single","score":"1分","stem":"马克思主义原理的实际运用，随时随地都要以当时、当地的历史条件，现实条件为转移。这一论断（　）","answerHtml":"<p><strong>（C）<\/strong><\/p><p>该句出自马克思、恩格斯《共产党宣言》德文版序言，强调马克思主义是行动指南而非僵化教条，必须坚持从实际出发、实事求是、具体问题具体分析。A、B 否定了马克思主义的价值是错误的；D“阶级性”与题干强调的“具体历史条件、实际运用”不直接对应。<\/p>","kgStatus":"covered","kgRefs":["c-intro-study","c-rw-line"],"opts":["否定了马克思主义的真理性","否定了马克思主义对具体实际的指导作用","肯定了马克思主义实事求是的理论品质","肯定了马克思主义的阶级性"],"ans":[2],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-2","num":"2","type":"single","score":"1分","stem":"近年来，在对待马克思主义与中华优秀传统文化的关系上，出现了“以儒代马论”和“以马废儒论”。“以儒代马论”企图用中华优秀传统文化代替马克思主义，“以马废儒论”认为马克思主义不能与中华优秀传统文化相结合，上述两种观点（　）","answerHtml":"<p><strong>（B）<\/strong><\/p><p>两种观点均陷入绝对肯定或绝对否定的片面思维，不懂得“两个结合”和辩证否定（扬弃）的道理，犯了形而上学孤立、片面、绝对化的错误。<\/p>","kgStatus":"covered","kgRefs":["s-dia-vs-meta","c-neg-law"],"opts":["属于客观唯心主义","犯了形而上学错误","犯了历史唯心主义错误","犯了历史虚无主义错误"],"ans":[1],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-3","num":"3","type":"single","score":"1分","stem":"宋朝画家文与可住宅周围有很多竹子，他一年四季注意观察竹子的变化，对竹子的形态、姿态有透彻的了解，因而画出的竹子生动逼真。有诗云“与可画竹时，胸中有成竹”。这一事实体现的哲学道理是（　）","answerHtml":"<p><strong>（D）<\/strong><\/p><p>文与可长期观察客观竹子（客观存在决定意识内容），在头脑中能动地形成生动鲜明的“成竹”意象（意识形式为主观、具有能动反映与创造性），体现了意识是对客观世界的能动反映。A、B、C 本身正确但未扣住“观察后画出生动成竹”的核心主旨。<\/p>","kgStatus":"covered","kgRefs":["c-cons-rel","c-cons-ess","c-cons-act"],"opts":["物质是不依赖于意识的客观实在","意识是物质长期发展的产物","意识是人脑的机能","意识是对客观世界的能动反映"],"ans":[3],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-4","num":"4","type":"single","score":"1分","stem":"“海水稻”是耐盐碱高产水稻。2016年袁隆平院士入驻青岛国际院士港成立青岛海水稻研发中心，2017年5月在海水稻研发基地进行第一代海水稻插秧，经过半年多的精心培育，9月28日迎来实地测产。最终测得编号yo0045的水稻材料亩产量为620.95公斤，远超预期产量。袁隆平院士研发海水稻的过程，说明了（　）","answerHtml":"<p><strong>（A）<\/strong><\/p><p>人们可以根据事物固有的联系，改变事物的状态、调整原有联系并建立新的具体联系，但联系依然具有客观性，不以人的意志为转移。B 错在“规律可以被打破”（规律客观，不能创造、消灭或打破）；C 错在“基本方法”（唯物辩证法认识改造世界的根本方法是矛盾分析法）；D 错在“人造事物的联系是主观的”（人造联系建立后也是客观存在的）。<\/p>","kgStatus":"covered","kgRefs":["s-lc-1","c-link-char"],"opts":["联系具有客观性，不以人的意志为转移","旧的规律可以被打破，建立起新的联系","联系的观点是人认识和改造世界的基本方法","人造事物的联系是主观的"],"ans":[0],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-5","num":"5","type":"single","score":"1分","stem":"2004年，中国正式开展月球探测工程，从2007年10月24日嫦娥一号发射起，嫦娥二号、嫦娥三号、嫦娥四号发射运行，嫦娥五号返回器携带月球样品返回地球。2024年6月25日嫦娥六号发射并采样返回。中国计划在2030年前实现中国人首次登陆月球。中国登月工程体现了（　）","answerHtml":"<p><strong>（C）<\/strong><\/p><p>探月工程从绕月、落月、采样返回再到载人登月，每一阶段都在保留既有成果的基础上实现技术突破和自我更新，体现了辩证否定（扬弃）推动事物螺旋式向前发展。A 错：发展是量变与质变的统一，并非单纯量变过程；B 错：自然界无人类主观能动性参与时量变依然可引起质变；D 错：规律不可打破。<\/p>","kgStatus":"covered","kgRefs":["c-neg-law","c-qty-rel"],"opts":["事物的发展过程，就是一个量变积累的过程","离开了人的主观能动性，量变不会引起质变","辩证否定推动事物发展","打破规律才能进步"],"ans":[2],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-6","num":"6","type":"single","score":"1分","stem":"爱因斯坦曾说：“逻辑只能让你从A到B，而想象力能带你去任何地方。”这句话体现了（　）","answerHtml":"<p><strong>（D）<\/strong><\/p><p>认识过程需要理性因素（逻辑推理、分析判断等，起主导作用）与非理性因素（情感、意志、想象力、灵感等，起激活、驱动和控制作用）协同发力。A 错：逻辑证明不能判断结论是否符合客观实际（只能由实践检验）；B 错：非理性因素不起主导作用（理性因素起主导作用）；C 错：理性认识以感性认识为基础。<\/p>","kgStatus":"covered","kgRefs":["s-l1-irr","c-leap-1"],"opts":["逻辑证明的局限性在于只能回答结论是不是符合客观实际的问题","非理性因素在认识活动中起主导作用","感性认识以理性认识为基础","在认识过程中既要注重理性因素的作用也不可忽视非理性因素的重要作用"],"ans":[3],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-7","num":"7","type":"single","score":"1分","stem":"17世纪伽利略因宣传“日心说”被宗教裁判所监禁。随着社会的进步和科学的发展，1980年10月罗马教皇不得不公开为伽利略平反，这说明（　）","answerHtml":"<p><strong>（C）<\/strong><\/p><p>真理是客观的，真理在与谬误的斗争中不断发展，虽经暂时压制最终仍将战胜谬误。A 错：“日心说”本来就是符合当时客观天体运行相对真理，不是由谬误转化而来；B“不断发展”与“平反”对应不如 C 直接准确；D 题干不是强调真理超条件变成谬误。<\/p>","kgStatus":"covered","kgRefs":["c-tr-err"],"opts":["谬误在一定条件下可以转化为真理","真理是不断发展的","真理终将战胜谬误","真理在一定条件下可以转化为谬误"],"ans":[2],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-8","num":"8","type":"single","score":"1分","stem":"《咬文嚼字》公布的“2024十大流行语”包括“数智化、松弛感、银发力量”等，这些流行语反映了社会热点和时代变迁，流行语（　）","answerHtml":"<p><strong>（D）<\/strong><\/p><p>流行语属于社会意识，是社会存在的反映，随社会存在与时代发展而变化。A 错：“定能产生积极影响”太绝对；B 错：流行语属于社会意识，不是“社会存在”；C 错：流行语本身不具有能动创新性，是人的意识活动对社会生活的能动反映。<\/p>","kgStatus":"covered","kgRefs":["c-hs-se","c-hs-rel"],"opts":["定能对社会发展产生积极影响","是社会存在，具有相对独立性","具有能动创新性","会随着时代发展的变化而改变"],"ans":[3],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-9","num":"9","type":"single","score":"1分","stem":"下列选项中关于社会发展的描述，正确的是（　）","answerHtml":"<p><strong>（D）<\/strong><\/p><p>不同国家由于历史和现实条件不同呈现不同的具体发展道路，体现了社会形态更替的统一性与多样性（即必然性与历史选择性统一）。A、B 错：部分国家的跨越式发展或不完全适应现象并不否定社会发展基本规律；C 错：社会基本矛盾是社会发展的根本动力，生产力才是社会发展的最终决定力量。<\/p>","kgStatus":"covered","kgRefs":["c-bm-form","c-dyn-bm"],"opts":["有些国家在发展中超越了一个社会形态跨越式地向前，这否定了社会发展的基本规律","有些国家生产关系和生产力状况并不完全适应，这否定了社会发展的基本规律","社会基本矛盾是人类社会发展和进步的最终决定力量","各个国家发展状况的不同表现了社会形态更替的统一性和多样性"],"ans":[3],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-10","num":"10","type":"single","score":"1分","stem":"垄断价格和垄断利润的出现，（　）","answerHtml":"<p><strong>（C）<\/strong><\/p><p>垄断产生后，垄断资本家通过垄断价格获取垄断利润，但垄断价格的确定不能完全脱离商品价值：全社会商品价格总额仍然受社会总价值限制。因此它<strong>既未否定、限制价值规律，也未改变价值规律的内容，而是改变了价值规律的作用形式<\/strong>（商品价格由围绕生产价格波动变为围绕垄断价格上下波动）。<\/p>","kgStatus":"covered","kgRefs":["s-mon-price","c-mn-fch"],"opts":["说明价值规律被否定了","说明价值规律的作用被限制了","改变了价值规律的作用形式","改变了价值规律的内容"],"ans":[2],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"}]},{"name":"二、多选题（每题 2 分，共 10 分；多选、少选均不得分）","items":[{"id":"2024-lk-11","num":"1","type":"multi","score":"2分","stem":"“物质的两种存在形式离开了物质，当然都是无，都是只在我们头脑中存在的观念抽象。”这段话说明（　）","answerHtml":"<p><strong>（AB）<\/strong><\/p><p>恩格斯《自然辩证法》经典名言。“物质的两种存在形式”指时间和空间，说明时空是运动着的物质的存在形式，具有客观实在性，与物质不可分离。C 虽本身符合辩证时空观但题干未聚焦“绝对/相对”；D 易误选：马克思主义批判康德把时空看成“先验形式”，认为离开物质时空根本“都是无（不存在）”，而不仅只是“形式”。<\/p>","kgStatus":"covered","kgRefs":["s-st-o","c-mat-st"],"opts":["时间和空间是客观的","时间和空间是物质运动的存在形式","时间和空间是绝对的，又是相对的","时间和空间离开物质只是形式"],"ans":[0,1],"flawNote":"注：原回忆版未附答案，以上为补全解析。若部分资料把 D“只是形式”等价理解为题干“只是观念抽象”，则注意区分出题意图（AB 最贴合恩格斯批判先验形式论原意）。"},{"id":"2024-lk-12","num":"2","type":"multi","score":"2分","stem":"瑞卡斯说：“我们总是喜欢拿顺其自然来敷衍人生道路上的荆棘坎坷，却很少承认，真正的顺其自然，其实是竭尽所能之后的不强求，而非两手一摊的不作为。”对这句话理解正确的是（　）","answerHtml":"<p><strong>（ABD）<\/strong><\/p><p>“顺其自然”要求尊重规律，“竭尽所能”强调发挥主观能动性（A 对）；“两手一摊不作为”否认主观能动性，陷入机械决定论与宿命论（B 对）；“不强求”承认主观能动性受客观规律与条件制约（D 对）。C 错在“只能受规律的制约和支配”——人可以认识和利用规律！<\/p>","kgStatus":"covered","kgRefs":["c-law-subj","c-law-cond"],"opts":["“顺其自然”和“竭尽所能”的统一体现了尊重客观规律性与发挥主观能动性的统一","“两手一摊的不作为”是机械决定论在人生态度上的体现","“顺其自然”表明人不能创造和消灭规律，只能受规律的制约和支配","“不强求”是因为主观能动性受客观规律性和社会历史条件的制约"],"ans":[0,1,3],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-13","num":"3","type":"multi","score":"2分","stem":"近年来，很多工业遗产“变身”创意园区、景观公园、博物馆，成为火爆一时的网红打卡地。文化的力量、温度，使那些被岁月侵蚀的斑驳“锈带”，因吸收时代元素而焕发崭新容颜，成为宜业、宜居、宜乐、宜游的多彩“秀带”。这启示我们要（　）","answerHtml":"<p><strong>（BC）<\/strong><\/p><p>将工业遗产改造保留建筑本体并注入文化创意，体现了吸收旧事物积极因素作为创新基础（扬弃，B 对）以及把握开发事物的多元价值满足人们需要（C 对）。A 错：人不能主观凭空“赋予物质新的属性”（属性是物质客观固有的，人改变的是具体存在形态或利用方式）；D 错：联系创造必须以事物固有的客观联系和客观条件为基础，不能“以人的需求为基础”。<\/p>","kgStatus":"covered","kgRefs":["c-neg-law","c-val-def","c-link-char"],"opts":["发挥意识的主动创造性，赋予物质新的属性","把吸收、改造旧事物的合理因素作为创新的基础","把握和利用事物的多样价值，满足人们的需求","以人民群众的新需求为基础创造条件，建立新联系"],"ans":[1,2],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-14","num":"4","type":"multi","score":"2分","stem":"随着科技化进程的不断推进，可穿戴智能设备将是手机之后又一个全新时代的电子产品。比如智能眼镜，将眼镜、智能手机和摄像机集于一体，能在人眼前形成一个虚拟屏幕，将信息和数据展现出来，同时在眼镜上集成麦克风和耳机，可以通过语音指令进行操作。智能眼镜（　）","answerHtml":"<p><strong>（CD）<\/strong><\/p><p>智能眼镜是人类实践的成果，具有“人化”特点（D 对），同时作为现代认识工具延伸了人类视觉、听觉等认识器官，促进了认识发展（C 对）。A、B 错：实践主体和具有意识能动创造性的只能是人，人工智能与可穿戴设备不具备独立意识与主体资格。<\/p>","kgStatus":"covered","kgRefs":["s-ps-1","c-pr-dec"],"opts":["作为新的实践主体，将深刻改变人类生活","具备了一定的能动创造性和较强操作能力","延伸了人类的认识器官，促进了认识发展","具有“人化”的特点，是人类实践的产物"],"ans":[2,3],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-15","num":"5","type":"multi","score":"2分","stem":"中共中央、国务院印发的《关于加快建设全国统一大市场的意见》，从全局和战略高度对加快建设全国统一大市场作出部署。建设全国统一大市场，持续推动国内市场高效畅通，形成供需互促、产销并进、畅通高效的国内大循环，将推动国内市场由大到强，促进我国经济高质量发展。从哲学上看，持续推动国内市场高效畅通，是因为（　）","answerHtml":"<p><strong>（AC）<\/strong><\/p><p>国务院制定破除市场壁垒和地方保护的顶层政策属于完善上层建筑以适应经济基础（A 对）；推动统一大市场畅通属于调整完善交换流通等生产关系环节，从而更好促进生产力发展（C 对）。B 错：任何事物之间的联系都是有条件的，并非任意两事物间都存在“必然”联系；D 错：量变只有达到一定程度才能引起质变，不能说“量变必然引起质变”。<\/p>","kgStatus":"covered","kgRefs":["c-bm-pfpr","c-bm-ebsb","c-qty-rel"],"opts":["经济基础决定上层建筑，上层建筑要与经济基础状况相适合","联系是客观的和普遍的，任何事物之间都存在着必然的联系","通过调整和完善生产关系，可以更好地促进生产力的发展","发展是渐进性和飞跃性的统一，事物的量变必然引起质变"],"ans":[0,2],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"}]},{"name":"三、简答题（每题 7 分，共 21 分）","items":[{"id":"2024-lk-sa1","num":"简答 1","type":"subj","score":"7分","stem":"为什么说世界的统一性在于物质的统一性？","answerHtml":"<p>① <strong>世界是统一的<\/strong>，即世界的本原是一个，而不是多个（坚持一元论，反对二元论和多元论）。<\/p><p>② <strong>世界的统一性在于它的物质性<\/strong>，世界统一的基础是物质，而不是某种“始基”物体（反对旧唯物主义局限）或某种精神实体（反对唯心主义“精神统一”）。<\/p><p>③ <strong>具体表现<\/strong>：自然界是物质的；人类社会本质上也是物质的（人类社会是自然界长期发展的产物，物质资料生产方式是社会存在和发展的基础）；人的意识统一于物质（意识是物质世界长期发展的产物，内容是客观存在的反映）。<\/p><p>④ <strong>方法论<\/strong>：世界物质统一性原理是马哲的基石，要求我们一切从实际出发、实事求是。<\/p>","kgStatus":"covered","kgRefs":["c-world-uni","c-rw-req"],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-sa2","num":"简答 2","type":"subj","score":"7分","stem":"为什么说唯物辩证法的认识论是能动的革命的反映论？","answerHtml":"<p>（注：教材规范表述为“辩证唯物主义认识论是能动的革命的反映论”）<\/p><p>① <strong>坚持了唯物主义反映论<\/strong>：认识的本质是主体在实践基础上对客体的反映，承认客观世界是认识的来源，划清了与唯心主义先验论的界限。<\/p><p>② <strong>把实践引入认识论<\/strong>：强调实践是认识的来源、动力、目的和检验真理的唯一标准，克服了旧唯物主义直观消极反映论脱离实践的根本缺陷。<\/p><p>③ <strong>把辩证法应用于反映论<\/strong>：揭示了认识是一个在实践基础上由感性认识到理性认识、再由理性认识到实践的能动创造过程，是从不知到知、由浅入深的无限辩证发展过程。<\/p>","kgStatus":"covered","kgRefs":["c-kn-ess","c-kn-feat"],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-sa3","num":"简答 3","type":"subj","score":"7分","stem":"简述生产商品的劳动二重性和其辩证关系。","answerHtml":"<p>① <strong>具体劳动<\/strong>：生产一定使用价值的具体形式的劳动（反映人与自然的关系，是自然属性，创造商品的使用价值）。<\/p><p>② <strong>抽象劳动<\/strong>：撇开一切具体形式的、无差别的一般人类劳动（即人的体力与脑力耗费，反映商品生产者的社会经济关系，是价值唯一源泉，形成商品的价值）。<\/p><p>③ <strong>辩证关系（对立统一）<\/strong>：<\/p><p>— <strong>统一性<\/strong>：具体劳动和抽象劳动不是各自独立存在的两次劳动，而是同一劳动过程的两个方面，在时间上和空间上是统一的。<\/p><p>— <strong>对立性（矛盾性）<\/strong>：具体劳动所反映的是人与自然的关系，是劳动的自然属性；抽象劳动反映的是社会生产关系，是劳动的社会属性。商品生产者的私人劳动能否转化为社会劳动，决定着具体劳动能否转化为抽象劳动。<\/p><p>④ <strong>意义<\/strong>：劳动二重性理论是理解马克思主义政治经济学的枢纽。<\/p>","kgStatus":"covered","kgRefs":["c-lb-two"],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"}]},{"name":"四、辨析题（每题 8 分，共 16 分）","items":[{"id":"2024-lk-tf1","num":"辨析 1","type":"subj","score":"8分","stem":"人不能两次踏进同一条河流。","answerHtml":"<p><strong>该观点是正确的（辩证法命题）。<\/strong><\/p><p>① 这是古希腊辩证法奠基人赫拉克利特的著名论断。<\/p><p>② 辩证唯物主义认为，运动是物质的根本属性和存在方式，运动是绝对的、无条件的；静止是相对的、有条件的。任何事物都是绝对运动和相对静止的辩证统一。<\/p><p>③ “不能两次踏进同一条河流”，深刻揭示了河水时刻处于流逝变化之中的绝对运动性，没有一成不变的事物（同时也不否认河岸与“这条河”整体在特定时间内具有相对静止性——正因为有相对静止，才构成了可分辨的“同一条河”）。<\/p><p>④ 注意区别：克拉底鲁说“人一次也不能踏进同一条河”，彻底否认相对静止，从而走向相对主义和诡辩论（参见 2025 秋多选 11）。<\/p>","kgStatus":"covered","kgRefs":["s-rs-2","c-mat-rest"],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"},{"id":"2024-lk-tf2","num":"辨析 2","type":"subj","score":"8分","stem":"人民群众是历史的剧中人，英雄人物是历史的剧作人。","answerHtml":"<p><strong>该观点是错误的（典型的唯心史观 / 英雄史观）。<\/strong><\/p><p>① 历史唯物主义认为，人民群众是社会历史的主体，是历史的创造者。人民群众是社会物质财富的创造者、社会精神财富的创造者和推进社会变革的决定力量。<\/p><p>② 杰出人物（包括英雄人物）对历史发展起着重大推动作用，但他们也是一定历史条件和时代需求的产物，“时势造英雄”，杰出人物不能决定历史发展的基本趋势，更不能凌驾于人民群众之上成为“剧作人”。<\/p><p>③ 正确认识应当是：<strong>人民群众既是历史的“剧中人”，也是历史的“剧作者”<\/strong>；英雄人物同样受客观规律与人民群众实践活动的制约。<\/p>","kgStatus":"covered","kgRefs":["c-ms-vs","c-ms-role","c-ms-fig"],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"}]},{"name":"五、论述题（13 分）","items":[{"id":"2024-lk-es1","num":"论述 1","type":"subj","score":"13分","stem":"请运用“矛盾的基本属性”的相关知识，结合人口因素对社会发展的作用谈谈老龄化社会带来的机遇和挑战。","answerHtml":"<p><strong>① 矛盾的基本属性原理<\/strong>：同一性和斗争性是矛盾的两种基本属性。<strong>同一性<\/strong>指矛盾双方相互依存、相互贯通，并在一定条件下相互转化；<strong>斗争性<\/strong>指矛盾双方相互排斥、相互对立。同一性是有条件的、相对的，斗争性是无条件的、绝对的，二者相互联结共同推动事物发展。<\/p><p><strong>② 人口因素在社会发展中的作用<\/strong>：人口因素是社会存在的重要物质条件之一，对社会发展起着加速或延缓的重要作用（但不起决定作用，物质生产方式起决定作用）。老龄化是人口结构变动带来的重大现实课题。<\/p><p><strong>③ 老龄化的挑战（矛盾的斗争性与压力面）<\/strong>：劳动力供给相对减少、养老与医疗保障负担加重、代际抚养比上升，对传统增长方式和社会保障体系形成挑战（延缓因素风险）。<\/p><p><strong>④ 老龄化的机遇及向积极方向转化（矛盾的同一性与转化条件）<\/strong>：挑战与机遇作为矛盾双方相互依存并在一定条件下转化。通过实施积极应对人口老龄化国家战略：①发展“银发经济”与康养科技产业，开辟新的经济增长点；②推动人才红利与智能化自动化转型，提升劳动生产率；③开发低龄老年人力资源与完善多层次养老保障体系，从而把人口结构的压力转化为高质量发展的新动力。<\/p>","kgStatus":"covered","kgRefs":["c-ctr-attr","c-ctr-role","s-se-1"],"flawNote":"注：原回忆版 PDF 本题标注「答案：无」，以上参考答案与解析为对照马原教材及本课程考纲整理补全，供核对复习。"}]}]},{"id":"2024-spring-hq","group":"exam","shortTitle":"2024 春 · 本部","title":"哈尔滨工业大学 2024 年春季学期 马克思主义基本原理 期末考试（本部）","campus":"本部","year":2024,"meta":"本部回忆版 + 薪火笔记社 | 卷面 70 分 + 平时 30 分 | 简答3 + 辨析2 + 论述1","notice":"提示：原 PDF 第 1 部分「选择题（单选10道共10分 + 多选6道共12分）」标注为「（原题未完整回忆）答案：无」，故此处完整收录带答案的二、三、四大题共 6 道主观真题。","sections":[{"name":"二、简答题（21 分）","items":[{"id":"2024-sp-sa1","num":"简答 1","type":"subj","score":"7分","stem":"简述本质与现象的辩证关系及方法论意义。","answerHtml":"<p><strong>辩证关系<\/strong>：本质是事物的内在联系和根本性质，现象是本质的外在表现形式。二者是对立统一的：①<strong>相互区别<\/strong>：现象外露多变、可由感官直接感知；本质深藏稳定、只能通过理性思维把握。②<strong>相互依存、相互贯通<\/strong>：任何本质都要通过现象表现出来（真象正面表现，假象反面歪曲表现）；任何现象都从一定方面表现本质，本质决定现象。<\/p><p><strong>方法论意义<\/strong>：认识事物时不应被表面现象特别是假象所迷惑，要通过去粗取精、去伪存真的抽象思维“透过现象看本质”；同时关注现象变化，因为现象变化往往预示本质变化。<\/p>","kgStatus":"covered","kgRefs":["s-cat-2","c-cat-5"]},{"id":"2024-sp-sa2","num":"简答 2","type":"subj","score":"7分","stem":"简述真理问题的唯物论与辩证法。","answerHtml":"<p>① <strong>真理问题的唯物论<\/strong>：真理是标志主观同客观相符合的哲学范畴，是人们对客观世界及其规律的正确反映。唯物论强调<strong>真理的客观性<\/strong>（真理内容是客观的，不以人的主观意志为转移；检验标准实践也是客观的），坚持真理一元论。<\/p><p>② <strong>真理问题的辩证法<\/strong>：指出真理的具体性和条件性，真理既具有<strong>绝对性<\/strong>（主客观统一的确定性和发展的无限性），又具有<strong>相对性<\/strong>（一定条件下认识广度深度的有限性），二者相互依存、相互包含并由相对性向绝对性转化发展，真理永远是一个发展过程。<\/p>","kgStatus":"covered","kgRefs":["c-tr-def","c-tr-obj","c-tr-ar"]},{"id":"2024-sp-sa3","num":"简答 3","type":"subj","score":"7分","stem":"简述历史唯物主义与历史唯心主义对立的依据及表现。","answerHtml":"<p><strong>对立依据<\/strong>：对社会历史观的基本问题——<strong>社会存在与社会意识何者为第一性<\/strong>、以及历史发展根本动力的不同回答。历史唯物主义认为物质生产方式和经济基础是社会发展的决定力量；历史唯心主义强调意识、精神因素或英雄人物意志的决定作用。<\/p><p><strong>具体表现<\/strong>：①社会存在决定社会意识 vs 社会意识决定社会存在；②群众史观（人民群众创造历史）vs 英雄史观；③承认社会发展具有客观规律 vs 否认社会历史客观规律（看作随机或神意/意志支配）。<\/p>","kgStatus":"covered","kgRefs":["c-hs-prob","c-hs-ideal","c-ms-vs"]}]},{"name":"三、辨析题（14 分）","items":[{"id":"2024-sp-tf1","num":"辨析 1","type":"subj","score":"7分","stem":"意识活动是主观与客观的统一。","answerHtml":"<p><strong>该观点是正确的。<\/strong><\/p><p>① <strong>意识的内容是客观的<\/strong>：无论正确的意识还是错误的意识，都是对客观存在的反映，没有任何意识能够脱离客观世界凭空产生。<\/p><p>② <strong>意识的形式是主观的<\/strong>：表现在感性认识和理性认识的主观形式、个体意识之间的差异性以及意识能动创造性（包括幻想、抽象概念等）。<\/p><p>③ <strong>主观与客观相统一<\/strong>：认识形式虽为主观，所反映的对象却是客观的；个体意识差别虽为主观，差别的根源却是客观的；任何虚假或歪曲的观念归根到底也是对客观对象的折射反映。<\/p>","kgStatus":"covered","kgRefs":["s-ce-2","c-cons-ess"]},{"id":"2024-sp-tf2","num":"辨析 2","type":"subj","score":"7分","stem":"否定是新旧事物的“一刀两断”。","answerHtml":"<p><strong>该观点是错误的（把辩证否定歪曲为形而上学否定观）。<\/strong><\/p><p>唯物辩证法的否定观认为，否定是事物的自我否定，是发展的环节和联系的环节，其实质是<strong>“扬弃”<\/strong>（既克服又保留）。新事物在取代旧事物时，是克服旧事物中过时的、消极的因素，同时保留并改造其中积极合理的因素作为自身发展基础，绝不是形而上学简单的全盘抛弃、“一刀两断”。<\/p>","kgStatus":"covered","kgRefs":["s-neg-1","c-neg-law"]}]},{"name":"四、论述题（13 分）","items":[{"id":"2024-sp-es1","num":"论述 1","type":"subj","score":"13分","stem":"试述马克思主义认识论与中国共产党的群众路线的关系。","answerHtml":"<p>① <strong>实践决定认识与“一切为了群众，一切依靠群众”<\/strong>：马克思主义认识论强调实践是认识的来源、动力和检验标准；群众路线同样以人民群众的社会实践为基础，相信群众、依靠群众推动实践。<\/p><p>② <strong>认识两次飞跃与“从群众中来，到群众中去”<\/strong>：<\/p><p>— <strong>从实践到认识（感性上升到理性）↔ “从群众中来”<\/strong>：党员干部深入基层调研，收集人民群众分散、零星的实践经验和意见（感性材料），经过科学加工概括形成系统的路线方针政策（理性认识）。<\/p><p>— <strong>从认识到实践 ↔ “到群众中去”<\/strong>：把党的正确决策交由群众付诸实践，转化为改造客观世界的现实力量。<\/p><p>③ <strong>实践与认识辩证运动的循环往复<\/strong>：党的政策在群众实践中得到检验、修正和丰富，不断实现认识与实践的具体的历史的统一。（可补充历史唯物主义支撑：人民群众是历史的创造者。）<\/p>","kgStatus":"covered","kgRefs":["s-leap-mass","c-ms-role"]}]}]},{"id":"2023-fall-hq","group":"exam","shortTitle":"2023 秋 · 本部","title":"哈尔滨工业大学 2023 年秋季学期 马克思主义基本原理 期末考试（本部）","campus":"本部","year":2023,"meta":"薪火笔记社习题集 | 简答5(25分) + 辨析4(24分) + 论述2(21分)","notice":"来源：薪火笔记社习题集（本部回忆整理版，含全部简答、辨析及论述参考答案）。","sections":[{"name":"一、简答题（25 分）","items":[{"id":"2023-hq-sa1","num":"简答 1","type":"subj","score":"5分","stem":"试阐释辩证和形而上学的定义，并说明两者的关系。","answerHtml":"<p><strong>定义<\/strong>：辩证法是关于自然、社会和思维发展一般规律的科学，认为世界是普遍联系和永恒发展的，矛盾是事物发展的内在动力；形而上学则认为世界是孤立、静止和不变的，否认事物内部矛盾的存在。<\/p><p><strong>两者的根本对立表现在<\/strong>：①联系观点与孤立观点的对立；②发展观点与静止观点的对立；③全面观点与片面观点的对立；④承认事物内部矛盾（根本分歧）与否认矛盾的对立。<\/p>","kgStatus":"covered","kgRefs":["s-dia-vs-meta","c-dia-ov"]},{"id":"2023-hq-sa2","num":"简答 2","type":"subj","score":"5分","stem":"试阐释运动和静止的定义，并说明两者之间的关系。","answerHtml":"<p><strong>定义<\/strong>：运动是物质的存在方式和根本属性，包括宇宙中发生的一切变化和过程；静止即相对静止，是指物质运动在一定条件下的暂时稳定和平衡状态（空间位置暂时未变、根本性质暂时稳定）。<\/p><p><strong>关系<\/strong>：①对立与区别：运动是绝对的、无条件的、永恒的；静止是相对的、有条件的、暂时的。②统一：动中有静，静中有动，任何事物都是绝对运动与相对静止的统一。<\/p><p><strong>割裂两者的错误<\/strong>：①只承认运动、否认静止会导致<strong>相对主义和诡辩论<\/strong>；②把静止绝对化、否认运动会导致<strong>形而上学不变论<\/strong>。<\/p>","kgStatus":"covered","kgRefs":["s-rs-2","c-mat-rest"]},{"id":"2023-hq-sa3","num":"简答 3","type":"subj","score":"5分","stem":"试阐释中庸之道的哲学内涵。","answerHtml":"<p>① 把握对立面统一与平衡：在承认事物内部对立和差别的基础上保持对立面的和谐统一（矛盾的同一性思想）。<\/p><p>② 坚持<strong>适度原则<\/strong>：做事适中、无过无不及，把事物的量控制在保持既有质不变的“度”的范围内，防止“过犹不及”。<\/p><p>③ 分析矛盾的特殊性：主张具体问题具体分析、权变处置，把原则性与灵活性结合起来，反对僵化教条的“一刀切”。<\/p>","kgStatus":"covered","kgRefs":["s-qty-zy","c-qty-def"]},{"id":"2023-hq-sa4","num":"简答 4","type":"subj","score":"5分","stem":"阐释真理的客观性，绝对性及其相互关系。","answerHtml":"<p>① <strong>真理的客观性<\/strong>：真理的内容是客观的（不依赖于人和人的意识），检验真理的标准（实践）也是客观的。<\/p><p>② <strong>真理的绝对性<\/strong>：指真理主客观统一的确定性和发展的无限性。<\/p><p>③ <strong>真理绝对性与相对性的关系<\/strong>：任何客观真理都是绝对性与相对性不可分割的统一。两者相互依存、相互包含——真理的绝对性寓于相对性之中，相对真理包含着绝对真理的颗粒；认识总是从相对性向绝对性不断转化发展的过程。该原理是正确对待马克思主义及一切科学理论的依据。<\/p>","kgStatus":"covered","kgRefs":["c-tr-obj","c-tr-ar"]},{"id":"2023-hq-sa5","num":"简答 5","type":"subj","score":"5分","stem":"解释必然性和偶然性之间的对立统一关系。","answerHtml":"<p><strong>含义<\/strong>：必然性指事物联系和发展中合乎规律的一定要发生的确定趋势；偶然性指并非确定发生、可能出现也可能不出现的不确定趋势。<\/p><p><strong>对立<\/strong>：①产生原因不同（内部根本矛盾决定 vs 非根本矛盾与外部条件决定）；②地位不同（支配地位 vs 从属地位）；③作用不同（决定事物发展前途和方向 vs 促进或延缓发展并带来具体特征）；④表现形式不同（确定持久 vs 不确定暂时）。<\/p><p><strong>统一<\/strong>：①必然性存在于偶然性之中，没有脱离偶然性的纯粹必然性，必然性通过大量偶然性表现出来并为自己开辟道路；②偶然性体现并受制约于必然性；③必然性和偶然性在一定条件下可以相互转化。<\/p>","kgStatus":"covered","kgRefs":["s-cat-4","c-cat-5"]}]},{"name":"二、辨析题（24 分）","items":[{"id":"2023-hq-tf1","num":"辨析 1","type":"subj","score":"6分","stem":"杰出人物的产生完全是凭他的个人智慧才能。","answerHtml":"<p><strong>该观点是错误的。<\/strong><\/p><p>杰出人物的产生是社会历史发展的<strong>必然性和偶然性统一<\/strong>的结果。“时势造英雄”体现了历史发展的客观需要和必然性，而某个历史任务恰恰由具有相应杰出智慧才能的某个人物去完成则具有偶然性。因此杰出人物是在客观时势（占主导地位）和个人主观条件（智慧、意志、才能）共同作用下产生的，不能归结为完全靠个人才能。<\/p>","kgStatus":"covered","kgRefs":["c-ms-fig","c-cat-5"]},{"id":"2023-hq-tf2","num":"辨析 2","type":"subj","score":"6分","stem":"“仁者见仁，智者见智”是对客观真理的否定。","answerHtml":"<p><strong>该观点是错误的。<\/strong><\/p><p>“仁者见仁，智者见智”表明不同认识主体由于立场、知识结构、思维方法和利益立足点的不同，对同一客观事物会有不同角度的看法和反映，这体现了认识活动的主体差异性与能动性；但真理本身的内容是客观的，认识结论是否正确最终仍要由社会实践来检验。承认主体认识的多样性并不否定客观真理及其一元性。<\/p>","kgStatus":"covered","kgRefs":["c-tr-obj","c-kn-ess"]},{"id":"2023-hq-tf3","num":"辨析 3","type":"subj","score":"6分","stem":"不可能凭空造出一个什么形象，外星人、鬼怪都是以人为原型创造出来的。","answerHtml":"<p><strong>该观点是正确的。<\/strong><\/p><p>意识的本质是客观世界的主观映像，是客观内容与主观形式的统一。意识虽然具有能动创造性，甚至可以产生神鬼、外星人等看似“非现实”或虚构的形象，但这些形象的素材、原型依然来源于客观世界，是人脑对客观事物进行分解、重组、夸张和加工变形的产物，任何主观观念都不可能脱离客观世界凭空生造。<\/p>","kgStatus":"covered","kgRefs":["s-ce-2","c-cons-ess"]},{"id":"2023-hq-tf4","num":"辨析 4","type":"subj","score":"6分","stem":"科学技术是第一生产力。","answerHtml":"<p><strong>该观点是正确的（邓小平同志提出的重要论断）。<\/strong><\/p><p>① 生产力包括劳动者、劳动资料和劳动对象三个基本实体要素；② 科学技术虽然不是独立实体要素，但作为知识形态的生产力和核心智能型要素，一旦被劳动者掌握并渗透、物化到劳动者技能、先进劳动资料以及新劳动对象之中，就会转化为巨大的直接现实生产力，在现代社会中对经济社会发展起第一位的变革推动作用。<\/p>","kgStatus":"covered","kgRefs":["c-bm-pf","c-dyn-tech"]}]},{"name":"三、论述题（21 分）","items":[{"id":"2023-hq-es1","num":"论述 1","type":"subj","score":"10分","stem":"试用历史唯物主义分析说明我国社会主义初级阶段基本经济制度确立的必然性。（10分）","answerHtml":"<p>我国实行公有制为主体、多种所有制经济共同发展，按劳分配为主体、多种分配方式并存，社会主义市场经济体制的基本经济制度。<\/p><p><strong>唯物史观原理<\/strong>：生产力决定生产关系，生产关系对生产力具有反作用，<strong>生产关系一定要适合生产力状况<\/strong>是人类社会发展的普遍基本规律。<\/p><p><strong>现实必然性分析<\/strong>：生产力的多层次性、不平衡性决定了所有制结构的多样性。我国仍处于并将长期处于社会主义初级阶段，总体生产力水平较过去有巨大跃升但各地区、各产业之间发展依然不平衡、呈现多层次性：①现代化社会化大生产与先进生产力占主导，必然要求坚持<strong>公有制为主体<\/strong>；②多层次、中小规模及特色产业生产力并存，要求发挥<strong>多种所有制经济共同发展<\/strong>的活力。因此我国基本经济制度遵循了生产关系必须适应生产力发展状况的客观规律，具有历史必然性。<\/p>","kgStatus":"covered","kgRefs":["c-bm-law","c-bm-pfpr"]},{"id":"2023-hq-es2","num":"论述 2","type":"subj","score":"11分","stem":"试判断以下几句话是否合理，并说明理由（11分）：<br>1. 理论是灰色的，生命之树常青<br>2. 没有理性，眼睛是最坏的见证人<br>3. 以行而求知，因知而进行","answerHtml":"<p><strong>三句话均具有合理性<\/strong>，集中体现了马克思主义认识论中实践、认识、感性认识与理性认识的辩证关系：<\/p><p>① <strong>“理论是灰色的，生命之树常青”<\/strong>：实践是认识的来源和生命力所在，客观实际与生活实践是丰富生动、不断发展的，再好的理论如果不植根于不断发展变化的实践，就会变成僵化教条。<\/p><p>② <strong>“没有理性，眼睛是最坏的见证人”<\/strong>：感性认识（“眼睛”所见表面现象）只是认识初级阶段，往往受片面性和假象迷惑；只有借助理性思维去伪存真、由感性认识上升到理性认识，才能透过现象抓住事物的本质与规律。<\/p><p>③ <strong>“以行而求知，因知而进行”<\/strong>：实践是认识的基础和归宿（“以行求知”），认识又反过来指导实践（“因知进行”），共同构成了“实践—认识—再实践—再认识”波浪式前进、螺旋式上升的无限认识过程。<\/p>","kgStatus":"covered","kgRefs":["c-pr-dec","c-leap-1","c-leap-cond","c-leap-law"]}]}]},{"id":"2024-fall-quiz","group":"quiz","shortTitle":"2024 秋 · 课堂小测","title":"2024 年秋季学期 马克思主义基本原理 课堂小测","campus":"小测","year":2024,"meta":"随堂小测（不同班级题目可能不同） | 共 11 题（简答3 + 辨析5 + 论述3）","notice":"来源：2024秋季学期随堂小测汇总（不同班级题目可能不同，原 PDF 全部 11 题均附参考答案）。","sections":[{"name":"课堂小测汇总（共 11 题）","items":[{"id":"2024-qz-1","num":"1（简答）","type":"subj","score":"简答","stem":"简述物质第一性，意识第二性原理。","answerHtml":"<p>辩证唯物主义认为<strong>物质是第一性的，意识是第二性的<\/strong>，物质决定意识，意识依赖于物质。<\/p><p>物质是不依赖于人的意识并能为人的意识所反映的客观实在；意识是自然界长期发展的产物，也是社会历史发展的产物，是人脑这一高度组织化物质的机能与属性，是对客观物质世界的主观映像。<\/p>","kgStatus":"covered","kgRefs":["c-phil-prob","c-mat-uniq","c-cons-rel","c-cons-ess"]},{"id":"2024-qz-2","num":"2（论述）","type":"subj","score":"论述","stem":"用对立统一的规律原理分析解读中国式现代化。","answerHtml":"<p>对立统一规律是唯物辩证法的实质与核心。矛盾的<strong>普遍性（共性）<\/strong>与<strong>特殊性（个性）<\/strong>是辩证统一的，共性寓于个性之中。<\/p><p>中国式现代化既包含各国现代化的共同特征（工业化、现代化、生产力跃升、社会全面进步等普遍性/共性），更有基于自身国情的鲜明中国特色（人口规模巨大、全体人民共同富裕、物质文明和精神文明相协调、人与自然和谐共生、走和平发展道路的特殊性/个性），体现了普遍性与特殊性的对立统一。<\/p>","kgStatus":"covered","kgRefs":["c-dia-laws","c-ctr-ess"]},{"id":"2024-qz-3","num":"3（辨析）","type":"subj","score":"辨析","stem":"假象不表现本质。","answerHtml":"<p><strong>错误。<\/strong><\/p><p>本质决定现象，任何现象都以一定方式表现本质，不存在不表现本质的现象。假象是本质的一种特殊表现形式，虽然它在表面上掩盖或<strong>从反面歪曲地表现本质<\/strong>，但并非与本质毫无关系、不表现本质。认识过程中要透过假象抓住本质。<\/p>","kgStatus":"covered","kgRefs":["s-cat-2","c-cat-5"]},{"id":"2024-qz-4","num":"4（辨析）","type":"subj","score":"辨析","stem":"世界上只有想不到的事，没有做不到的事。","answerHtml":"<p><strong>错误（唯心主义 / 唯意志论倾向）。<\/strong><\/p><p>该观点片面夸大了人的主观能动性和意识的作用，忽视了客观规律和客观物质条件的根本制约。尊重客观规律是正确发挥主观能动性的前提，想得到、做得成必须以符合客观规律并具备现实物质与社会历史条件为基础。<\/p>","kgStatus":"covered","kgRefs":["c-law-subj","c-law-cond"]},{"id":"2024-qz-5","num":"5（简答）","type":"subj","score":"简答","stem":"如何理解“除了运动的物质外，世界上什么也没有”","answerHtml":"<p><strong>该论断是正确的（列宁《唯物主义和经验批判主义》名言）。<\/strong><\/p><p>① 世界统一于物质，世界上万事万物归根到底都是物质的具体表现形态（世界物质统一性原理）；② 运动是物质的根本属性和存在方式，没有脱离运动的物质，也没有脱离物质的运动；③ 因此整个世界就是永恒运动着的物质世界，“除了运动的物质外，世界上什么也没有”。<\/p>","kgStatus":"covered","kgRefs":["s-mv-err","c-world-uni"]},{"id":"2024-qz-6","num":"6（简答）","type":"subj","score":"简答","stem":"如何理解“必然的东西是偶然的，偶然的东西是必然的”","answerHtml":"<p><strong>这句话体现的是必然性与偶然性的辩证统一关系，应当正确理解：<\/strong><\/p><p>必然性与偶然性既对立又统一。<strong>对立<\/strong>表现在产生原因、地位、作用和表现形式不同；<strong>统一<\/strong>表现在：①相互依存、相互渗透——必然性存在于偶然性之中并通过大量偶然性为自己开辟道路，偶然性背后隐藏着必然性并体现着必然性；②在一定条件下相互转化——某一过程来看是必然的东西，在另一过程可能表现为偶然，反之亦然（因此“必然的东西是偶然的，偶然的东西是必然的”不能机械割裂理解）。<\/p>","kgStatus":"covered","kgRefs":["s-cat-4","c-cat-5"]},{"id":"2024-qz-7","num":"7（论述）","type":"subj","score":"论述","stem":"运用唯物辩证法相关原理，简述中国式现代化的内涵。","answerHtml":"<p>① <strong>矛盾普遍性与特殊性统一原理<\/strong>：坚持马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合，既有现代化共性又有鲜明中国特色；<\/p><p>② <strong>质量互变规律原理<\/strong>：中国式现代化是一个分阶段推进、由长期量变积累实现阶段性质变与跨越的渐进发展过程；<\/p><p>③ <strong>否定之否定规律原理<\/strong>：对西方以资本为中心、两极分化、先污染后治理等传统现代化模式进行了辩证否定（扬弃），保留吸纳工业文明积极成果同时克服其弊端，走出全新人类文明新形态道路。<\/p>","kgStatus":"covered","kgRefs":["c-ctr-ess","c-qty-rel","c-neg-law"]},{"id":"2024-qz-8","num":"8（论述）","type":"subj","score":"论述","stem":"论述真理问题的唯物论和方法论","answerHtml":"<p>（原注：回答重点含真理客观性及绝对性相对性辩证法）<\/p><p>① <strong>唯物论层面<\/strong>：真理具有客观性（内容客观、检验标准实践客观），坚持真理面前人人平等；<\/p><p>② <strong>辩证法层面<\/strong>：任何客观真理都是绝对性与相对性的辩证统一，绝对性寓于相对性之中，真理是从相对性向绝对性不断转化的动态过程；<\/p><p>③ <strong>方法论意义<\/strong>：在实践中既要坚持和捍卫科学真理（反对怀疑主义和相对主义），又要根据实践发展不断推进理论创新（反对教条主义和绝对主义）。<\/p>","kgStatus":"covered","kgRefs":["c-tr-obj","c-tr-ar"]},{"id":"2024-qz-9","num":"9（辨析）","type":"subj","score":"辨析","stem":"新旧事物根本区别是时间上出现的先后顺序","answerHtml":"<p><strong>错误。<\/strong><\/p><p>判断新事物与旧事物的根本标准，在于它<strong>是否合乎历史前进方向、是否具有远大前途<\/strong>，而不在于它在形式上是否新奇或出现时间上的先后。旧事物往往也可以改头换面以“新形式”在后来重新出现（如沉渣泛起）。<\/p>","kgStatus":"covered","kgRefs":["c-dev-new"]},{"id":"2024-qz-10","num":"10（辨析）","type":"subj","score":"辨析","stem":"经济上落后的国家在哲学上仍然能够演奏第一提琴。","answerHtml":"<p><strong>正确（恩格斯名言）。<\/strong><\/p><p>这是<strong>社会意识相对独立性<\/strong>的典型表现：社会意识的发展同社会经济发展水平之间具有<strong>不平衡性<\/strong>。经济发展水平高的国家其社会意识不一定在每一领域都领先，经济相对落后的国家在一定条件下在哲学、文学艺术等精神文化领域依然可以走在时代前列（如 18 世纪经济相对落后的德国产生了古典哲学等）。<\/p>","kgStatus":"covered","kgRefs":["s-si-1","c-hs-ind"]},{"id":"2024-qz-11","num":"11（辨析）","type":"subj","score":"辨析","stem":"实践的观点是认识论中首要的，基本的观点。","answerHtml":"<p><strong>正确。<\/strong><\/p><p>实践的观点是辩证唯物主义认识论之首要的基本的观点（也属于马克思主义哲学的核心特征）。实践是认识的起点、来源、动力、目的和检验认识真理性的唯一标准，离开了实践，就无法理解人类认识的产生、发展规律和客观检验标准。<\/p>","kgStatus":"covered","kgRefs":["c-pr-dec","c-kn-feat","c-intro-feat"]}]}]},{"id":"2023-fall-quiz","group":"quiz","shortTitle":"2023 秋 · 课堂小测","title":"2023 年秋季学期 马克思主义基本原理 课堂小测","campus":"小测","year":2023,"meta":"随堂小测（不同班级题目可能不同） | 共 4 题（辨析2 + 简答1 + 论述1）","notice":"来源：2023秋季学期随堂小测（原 PDF 第 2 题引用同期末简答第 3 题，这里已完整展开原答案便于复习）。","sections":[{"name":"课堂小测汇总（共 4 题）","items":[{"id":"2023-qz-1","num":"1（辨析）","type":"subj","score":"辨析","stem":"除了运动的物质外，世界上什么也没有。","answerHtml":"<p><strong>正确。<\/strong><\/p><p>物质是不依赖人的意识的客观实在，运动是物质的根本属性和存在方式。根据世界物质统一性原理和物质与运动不可分割原理，世界统一于物质，物质是永恒运动的物质，因此除了运动的物质外世界上什么也没有。<\/p>","kgStatus":"covered","kgRefs":["s-mv-err","c-world-uni"]},{"id":"2023-qz-2","num":"2（简答）","type":"subj","score":"简答","stem":"简述中庸之道的哲学内涵。","answerHtml":"<p>（注：同期末简答题第 3 题）<\/p><p>① 把握对立差别、保持对立面和谐统一的矛盾思想（矛盾的同一性）；② 做事适中适度、无过无不及，保持质与量统一的适度原则；③ 防止“过”与“不及”；④ 分析矛盾的特殊性，具体问题具体分析；⑤ 把原则性和灵活性结合起来，反对僵化“一刀切”。<\/p>","kgStatus":"covered","kgRefs":["s-qty-zy","c-qty-def"]},{"id":"2023-qz-3","num":"3（论述）","type":"subj","score":"论述","stem":"子曰：吾十有五而志于道，三十而立，四十而不惑，五十而知天命，六十而耳顺，七十从心所欲，不逾矩。","answerHtml":"<p>这段话深刻反映了<strong>从必然走向自由的认识与实践发展过程<\/strong>（自由与必然的辩证关系）：<\/p><p>① <strong>“道”与“天命”“矩”<\/strong>指客观事物的必然性与客观规律性；② 从十五“志于道”到三十“而立”、四十“不惑”（逐步深入认识事物本质）、五十“知天命”（全面通晓掌握必然规律）、六十“耳顺”（与必然规律相协调）；③ 到七十<strong>“从心所欲，不逾矩”<\/strong>，正是主体深刻认识并顺应客观必然规律后在实践中达到<strong>自由境界<\/strong>的生动写照——自由是对必然的认识和对客观世界的改造，没有脱离规律限制的绝对自由。<\/p>","kgStatus":"covered","kgRefs":["s-free-conf","c-rw-free"]},{"id":"2023-qz-4","num":"4（辨析）","type":"subj","score":"辨析","stem":"经济上落后的国家在哲学上仍然能够演奏第一提琴。","answerHtml":"<p><strong>正确。<\/strong><\/p><p>主要考察社会存在和社会意识关系中<strong>社会意识的相对独立性<\/strong>：①社会意识与社会存在发展变化的不完全同步性；②社会意识发展规律同经济发展水平的不平衡性（经济落后国家仍可在哲学、思想领域走在世界前列）；③历史继承性；④社会意识各种形式间相互作用；⑤对社会存在具有能动反作用。<\/p>","kgStatus":"covered","kgRefs":["s-si-1","c-hs-ind"]}]}]},{"id":"2026-mock-1","group":"mock","shortTitle":"模拟试题（一）","title":"哈尔滨工业大学 马克思主义基本原理 模拟试题（一）","campus":"模拟","year":2026,"meta":"模拟卷（原卷带完整答案） | 单选10 + 多选5 + 简答3 + 辨析2 + 论述1 | 满分 70 分","notice":"来源：哈工大马原模拟试题（一）（卷面满分 70 分，120 分钟）。注：多选第 15 题涉及教材第七章（共产主义社会特征），已按前 5 章考纲标出超纲提示。","sections":[{"name":"一、单项选择题（10 小题，每题 1 分，共 10 分）","items":[{"id":"mock1-1","num":"1","type":"single","score":"1分","stem":"马克思主义哲学的直接理论来源是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>马克思主义三大理论来源分别是：德国古典哲学（黑格尔辩证法、费尔巴哈唯物主义）、英国古典政治经济学、英法空想社会主义。其中马克思主义哲学的直接理论来源是德国古典哲学。<\/p>","kgStatus":"covered","kgRefs":["s-intro-src-1","c-intro-src"],"opts":["古希腊罗马哲学","德国古典哲学","英国经验主义哲学","法国启蒙思想"],"ans":[1]},{"id":"mock1-2","num":"2","type":"single","score":"1分","stem":"“观念的东西不外是移入人的头脑并在人的头脑中改造过的物质的东西而已”，这一论断说明","answerHtml":"<p><strong>（C）<\/strong><\/p><p>马克思这一经典论断揭示了意识的本质：意识在内容上是客观的（移入头脑的物质的东西），在形式上是主观的（在头脑中改造过的），即意识是客观存在的主观映象。<\/p>","kgStatus":"covered","kgRefs":["s-ce-2","c-cons-ess"],"opts":["意识是人脑的机能","意识是物质的产物","意识是客观存在的主观映象","意识具有相对独立性"],"ans":[2]},{"id":"mock1-3","num":"3","type":"single","score":"1分","stem":"“人事有代谢，往来成古今。”这句诗体现的哲学道理是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>诗句意为世事有更替变化，古往今来不断演进，体现了事物处于永恒的变化发展之中。<\/p>","kgStatus":"covered","kgRefs":["c-dev-def","c-dia-ov"],"opts":["事物是普遍联系的","事物是变化发展的","矛盾是事物发展的动力","量变必然引起质变"],"ans":[1]},{"id":"mock1-4","num":"4","type":"single","score":"1分","stem":"“拔苗助长”的做法违背了","answerHtml":"<p><strong>（C）<\/strong><\/p><p>禾苗生长有其自身的客观规律，“拔苗助长”只凭主观愿望蛮干，无视并违背了事物发展的客观规律性。<\/p>","kgStatus":"covered","kgRefs":["c-law-subj","c-law-cond"],"opts":["矛盾的普遍性原理","矛盾的特殊性原理","事物发展的客观规律性","内因与外因辩证关系原理"],"ans":[2]},{"id":"mock1-5","num":"5","type":"single","score":"1分","stem":"认识的本质是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>辩证唯物主义认识论认为，认识的本质是主体在实践基础上对客体的能动反映（既反对旧唯物主义的直观被动反映论，也反对唯心主义先验论）。<\/p>","kgStatus":"covered","kgRefs":["c-kn-ess"],"opts":["主体对客体的直接反映","主体对客体的能动反映","主体对客体信息的选择","主体对客体信息的建构"],"ans":[1]},{"id":"mock1-6","num":"6","type":"single","score":"1分","stem":"“社会形态的发展是一种自然历史过程”，这说明","answerHtml":"<p><strong>（C）<\/strong><\/p><p>社会发展与自然界发展一样，具有不以人的意志为转移的客观规律性（但社会规律是通过人的有意识活动实现的，并非纯粹自发、也与自然规律有区别）。<\/p>","kgStatus":"covered","kgRefs":["c-bm-form","c-bm-law"],"opts":["社会规律是主观的","社会规律与自然规律没有区别","社会发展是客观的、有规律的","社会发展是纯粹自发的过程"],"ans":[2]},{"id":"mock1-7","num":"7","type":"single","score":"1分","stem":"在资本主义生产过程中，剩余价值的真正来源是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>剩余价值是由雇佣工人在剩余劳动时间内创造的、被资本家无偿占有的超过劳动力价值的价值，其真正源泉是雇佣工人的剩余劳动。<\/p>","kgStatus":"covered","kgRefs":["s-sv-ess","c-sv-core"],"opts":["流通中的贱买贵卖","雇佣工人的剩余劳动","资本家的经营管理劳动","不变资本的价值转移"],"ans":[1]},{"id":"mock1-8","num":"8","type":"single","score":"1分","stem":"产业资本循环中起决定作用的阶段是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>产业资本循环依次经过购买、生产、售卖三个阶段。其中生产阶段（生产资本职能）直接生产出包含剩余价值的商品，是起决定作用的阶段。<\/p>","kgStatus":"covered","kgRefs":["c-cap-cyc"],"opts":["购买阶段","生产阶段","售卖阶段","流通阶段"],"ans":[1]},{"id":"mock1-9","num":"9","type":"single","score":"1分","stem":"垄断资本主义阶段，垄断组织获取垄断利润的主要手段是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>垄断利润主要是通过垄断组织制定的垄断价格（垄断高价卖出、垄断低价买入）来实现的。<\/p>","kgStatus":"covered","kgRefs":["s-mon-price","c-mn-fch"],"opts":["提高劳动生产率","垄断价格","降低生产成本","扩大商品出口"],"ans":[1]},{"id":"mock1-10","num":"10","type":"single","score":"1分","stem":"社会主义从空想变为科学的关键是","answerHtml":"<p><strong>（A）<\/strong><\/p><p>马克思恩格斯创立的唯物史观和剩余价值学说“两大发现”，揭示了人类社会发展的一般规律和资本主义剥削的秘密，使社会主义由空想变为科学。<\/p>","kgStatus":"covered","kgRefs":["s-intro-src-3","s-intro-comp-3"],"opts":["唯物史观和剩余价值学说两大发现","空想社会主义思想材料","无产阶级反对资产阶级的阶级斗争","无产阶级政党的建立"],"ans":[0]}]},{"name":"二、多项选择题（5 小题，每题 2 分，共 10 分）","items":[{"id":"mock1-11","num":"11","type":"multi","score":"2分","stem":"下列体现矛盾普遍性与特殊性辩证关系的有","answerHtml":"<p><strong>（ABC）<\/strong><\/p><p>矛盾普遍性与特殊性辩证统一要求坚持共性与个性、一般与个别相结合，做到具体问题具体分析、一般号召与个别指导相结合、抓典型树样板（从个别中总结一般再指导个别）。D“一刀切”忽视了矛盾特殊性。<\/p>","kgStatus":"covered","kgRefs":["c-ctr-ess","c-ctr-us"],"opts":["具体问题具体分析","一般号召与个别指导相结合","抓典型、树样板","工作中“一刀切”"],"ans":[0,1,2]},{"id":"mock1-12","num":"12","type":"multi","score":"2分","stem":"实践对认识的决定作用表现在","answerHtml":"<p><strong>（ABCD）<\/strong><\/p><p>实践是认识的基础（口诀“来·动·目·标”）：实践是认识的来源、发展的动力、目的和检验认识真理性的唯一标准。<\/p>","kgStatus":"covered","kgRefs":["c-pr-dec"],"opts":["实践是认识的来源","实践是认识发展的动力","实践是检验认识真理性的唯一标准","实践是认识的目的"],"ans":[0,1,2,3]},{"id":"mock1-13","num":"13","type":"multi","score":"2分","stem":"社会基本矛盾包括","answerHtml":"<p><strong>（AB）<\/strong><\/p><p>贯穿人类社会始终的两对社会基本矛盾是：生产力与生产关系的矛盾、经济基础与上层建筑的矛盾。<\/p>","kgStatus":"covered","kgRefs":["c-bm-pair"],"opts":["生产力与生产关系的矛盾","经济基础与上层建筑的矛盾","阶级矛盾","人民内部矛盾"],"ans":[0,1]},{"id":"mock1-14","num":"14","type":"multi","score":"2分","stem":"资本主义政治制度的本质是","answerHtml":"<p><strong>（AB）<\/strong><\/p><p>资本主义政治制度本质上是资产阶级进行政治统治和社会管理的手段与方式，是为资产阶级专政服务的，维护资产阶级的整体利益。C 错误（本质是资产阶级民主，非全体公民平等）；D 是其历史评价而非“本质”。<\/p>","kgStatus":"covered","kgRefs":["c-st-ess","c-st-lim"],"opts":["为资产阶级专政服务","维护资产阶级的整体利益","实现全体公民的平等民主","相对于封建制度具有历史进步性"],"ans":[0,1]},{"id":"mock1-15","num":"15","type":"multi","score":"2分","stem":"共产主义社会的基本特征包括","answerHtml":"<p><strong>（ABC）<\/strong><\/p><p>共产主义社会的基本特征包括：物质财富极大丰富、消费资料按需分配；社会关系高度和谐、人们精神境界极大提高；实现每个人自由而全面的发展。D“按劳分配”是社会主义阶段的分配原则。<\/p>","kgStatus":"out_of_scope","kgRefs":["s-intro-def-2"],"opts":["物质财富极大丰富","人的精神境界极大提高","每个人自由而全面的发展","实行按劳分配"],"ans":[0,1,2],"kgGapNote":"超纲提示：本课程期末考纲为【导论—第五章】。本题「共产主义社会的基本特征」属于教材第七章内容，不在前 5 章考纲范围内。"}]},{"name":"三、简答题（3 小题，每题 7 分，共 21 分）","items":[{"id":"mock1-16","num":"16","type":"subj","score":"7分","stem":"简述实践与认识的辩证关系。","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① <strong>实践是认识的基础<\/strong>，决定认识的产生（来源）、发展（动力）、检验（唯一标准）和目的；<\/p><p>② <strong>认识对实践具有反作用<\/strong>，正确的认识指导实践取得成功，错误的认识导致实践失败；<\/p><p>③ <strong>实践、认识、再实践、再认识<\/strong>，循环往复以至无穷，是认识发展的总规律。<\/p>","kgStatus":"covered","kgRefs":["c-pr-dec","c-leap-law"]},{"id":"mock1-17","num":"17","type":"subj","score":"7分","stem":"简述商品的二因素与生产商品的劳动二重性的关系。","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① 商品是<strong>使用价值<\/strong>和<strong>价值<\/strong>的统一体；<\/p><p>② <strong>具体劳动<\/strong>创造商品的使用价值，<strong>抽象劳动<\/strong>形成商品的价值；<\/p><p>③ <strong>劳动二重性决定商品二因素<\/strong>，劳动二重性学说是理解马克思主义政治经济学的枢纽。<\/p>","kgStatus":"covered","kgRefs":["c-gd-two","c-lb-two"]},{"id":"mock1-18","num":"18","type":"subj","score":"7分","stem":"为什么说社会主义代替资本主义是历史发展的必然趋势？","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① <strong>生产关系一定要适合生产力状况的规律<\/strong>，决定了资本主义被社会主义取代的必然性；<\/p><p>② <strong>生产社会化与生产资料资本主义私人占有之间的矛盾<\/strong>是资本主义基本矛盾，其发展必然要求变革生产关系；<\/p><p>③ 资本主义国家的新变化只是缓和矛盾，没有改变基本矛盾，社会主义代替资本主义是长期、曲折的历史过程。<\/p>","kgStatus":"covered","kgRefs":["c-cap-bm","c-bm-law"]}]},{"name":"四、辨析题（2 小题，每题 8 分，共 16 分）","items":[{"id":"mock1-19","num":"19","type":"subj","score":"8分","stem":"“有用就是真理。”","answerHtml":"<p><strong>该观点错误。<\/strong><\/p><p>① 真理是人们对客观事物及其规律的正确反映，真理的根本属性是<strong>客观性<\/strong>；<\/p><p>② “有用”是真理的功能之一，但有用不等于真理，谬误对某些人也可能“有用”；<\/p><p>③ 实用主义真理观以主观效用代替客观标准，必然导致相对主义和唯心主义。<\/p>","kgStatus":"covered","kgRefs":["c-tr-obj","c-tr-def"]},{"id":"mock1-20","num":"20","type":"subj","score":"8分","stem":"“资本家的全部资本都是靠剥削得来的。”","answerHtml":"<p><strong>该观点过于简单化（片面）。<\/strong><\/p><p>① 资本家最初的资本可能来自个人劳动或节俭，但经过资本积累和剩余价值资本化，原有资本会被新创造的剩余价值所替换；<\/p><p>② 在资本主义再生产过程中，全部资本最终都转化为积累起来的剩余价值；<\/p><p>③ 因此，从资本主义再生产的连续过程看，全部资本确实是由剩余价值转化而来的，但不能否认其原始来源的多样性。<\/p>","kgStatus":"covered","kgRefs":["s-acc-1","c-cap-acc"]}]},{"name":"五、论述题（1 小题，共 13 分）","items":[{"id":"mock1-21","num":"21","type":"subj","score":"13分","stem":"阅读材料，回答问题。<br><strong>材料：<\/strong>2024 年以来，我国加快发展新质生产力，推动传统产业转型升级，培育新兴产业和未来产业。有观点认为，发展新质生产力就是要“腾笼换鸟”，把传统产业统统淘汰掉。<br>结合材料，运用唯物史观关于生产力与生产关系、经济基础与上层建筑辩证关系的原理，说明应如何正确理解和推进新质生产力发展。","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① <strong>生产力决定生产关系<\/strong>，生产关系反作用于生产力；<strong>经济基础决定上层建筑<\/strong>，上层建筑反作用于经济基础。<\/p><p>② 新质生产力以科技创新为核心，代表先进生产力发展方向，必须通过深化改革调整生产关系、完善上层建筑与之相适应。<\/p><p>③ 发展新质生产力不是抛弃传统产业，而是用新技术改造提升传统产业，实现“先立后破”、因地制宜。<\/p><p>④ 要防止“一刀切”和盲目“腾笼换鸟”，这违背了矛盾特殊性原理和实事求是的思想路线。<\/p><p>⑤ 坚持以人民为中心，完善体制机制，为发展新质生产力提供制度保障。<\/p>","kgStatus":"covered","kgRefs":["c-bm-pfpr","c-bm-ebsb","s-cus-2"]}]}]},{"id":"2026-mock-2","group":"mock","shortTitle":"模拟试题（二）","title":"哈尔滨工业大学 马克思主义基本原理 模拟试题（二）","campus":"模拟","year":2026,"meta":"模拟卷（原卷带完整答案） | 单选10 + 多选5 + 简答3 + 辨析2 + 论述1 | 满分 70 分","notice":"来源：哈工大马原模拟试题（二）（卷面满分 70 分，120 分钟）。注：多选第 15 题涉及教材第六章（社会主义发展道路多样性），已按前 5 章考纲标出超纲提示。","sections":[{"name":"一、单项选择题（10 小题，每题 1 分，共 10 分）","items":[{"id":"mock2-1","num":"1","type":"single","score":"1分","stem":"唯物辩证法的总特征是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>联系的观点和发展的观点是唯物辩证法的总观点和总特征。<\/p>","kgStatus":"covered","kgRefs":["c-dia-ov"],"opts":["对立统一","联系和发展","量变与质变","否定之否定"],"ans":[1]},{"id":"mock2-2","num":"2","type":"single","score":"1分","stem":"“任何一个事物都和周围的其他事物处于相互联系之中”，这说明联系具有","answerHtml":"<p><strong>（B）<\/strong><\/p><p>任何事物内部及事物之间都存在相互联系，整个世界是相互联系的统一整体，体现联系的普遍性。<\/p>","kgStatus":"covered","kgRefs":["s-lc-2","c-link-char"],"opts":["客观性","普遍性","多样性","条件性"],"ans":[1]},{"id":"mock2-3","num":"3","type":"single","score":"1分","stem":"事物发展的根本原因在于","answerHtml":"<p><strong>（B）<\/strong><\/p><p>事物发展的根本原因在于事物内部的矛盾性（内因是变化的根据，外因是变化的条件）。<\/p>","kgStatus":"covered","kgRefs":["c-ctr-role","c-ctr-def"],"opts":["外部矛盾的推动","事物内部的矛盾性","外因与内因的共同作用","事物数量的增减"],"ans":[1]},{"id":"mock2-4","num":"4","type":"single","score":"1分","stem":"“不积跬步，无以至千里”体现的哲学道理是","answerHtml":"<p><strong>（A）<\/strong><\/p><p>没有日常点滴的积累（量变），就不可能实现千里之行（质变），说明量变是质变的必要准备。<\/p>","kgStatus":"covered","kgRefs":["c-qty-rel"],"opts":["量变是质变的必要准备","质变是量变的必然结果","量变与质变相互渗透","事物发展是前进性与曲折性的统一"],"ans":[0]},{"id":"mock2-5","num":"5","type":"single","score":"1分","stem":"真理的客观性是指","answerHtml":"<p><strong>（B）<\/strong><\/p><p>真理的客观性是指真理的内容是客观的（包含不依赖于人的意识的客观内容），且检验真理的标准（实践）也是客观的；真理的形式是主观的。<\/p>","kgStatus":"covered","kgRefs":["c-tr-obj"],"opts":["真理的形式是客观的","真理的内容是客观的","真理是不变的","真理是有用的"],"ans":[1]},{"id":"mock2-6","num":"6","type":"single","score":"1分","stem":"检验认识真理性的唯一标准是","answerHtml":"<p><strong>（C）<\/strong><\/p><p>实践是检验认识真理性的唯一标准，这是由真理的本性和实践的直接现实性特点决定的。<\/p>","kgStatus":"covered","kgRefs":["c-tr-std"],"opts":["逻辑证明","多数人的意见","社会实践","权威的判断"],"ans":[2]},{"id":"mock2-7","num":"7","type":"single","score":"1分","stem":"社会存在与社会意识的关系是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>唯物史观认为：社会存在决定社会意识，社会意识是社会存在的反映，并具有相对独立性，能动地反作用于社会存在。<\/p>","kgStatus":"covered","kgRefs":["c-hs-rel","c-hs-ind"],"opts":["社会意识决定社会存在","社会存在决定社会意识，社会意识具有相对独立性","二者相互决定","二者各自独立发展"],"ans":[1]},{"id":"mock2-8","num":"8","type":"single","score":"1分","stem":"在资本主义制度下，工人工资的本质是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>资本主义工资在现象上表现为“劳动的价值或价格”，但在本质上是劳动力的价值或价格，这掩盖了资本主义的剥削关系。<\/p>","kgStatus":"covered","kgRefs":["c-cap-wage"],"opts":["劳动的价值或价格","劳动力的价值或价格","工人创造的全部价值","工人创造的剩余价值"],"ans":[1]},{"id":"mock2-9","num":"9","type":"single","score":"1分","stem":"资本积累的源泉是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>把剩余价值转化为资本（即剩余价值的资本化）叫做资本积累，剩余价值是资本积累的源泉。<\/p>","kgStatus":"covered","kgRefs":["s-acc-1","c-cap-acc"],"opts":["资本家的节俭","剩余价值","市场竞争","技术进步"],"ans":[1]},{"id":"mock2-10","num":"10","type":"single","score":"1分","stem":"经济全球化的实质是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>当今经济全球化虽然是生产力发展的客观趋势，但实质上是由发达资本主义国家主导、以跨国公司为主要载体的全球化。<\/p>","kgStatus":"covered","kgRefs":["s-glb-2","c-mn-glb"],"opts":["各国经济相互依存","发达资本主义国家主导的全球化","生产要素在全球自由流动","世界市场的扩大"],"ans":[1]}]},{"name":"二、多项选择题（5 小题，每题 2 分，共 10 分）","items":[{"id":"mock2-11","num":"11","type":"multi","score":"2分","stem":"唯物辩证法三大基本规律包括","answerHtml":"<p><strong>（ABC）<\/strong><\/p><p>唯物辩证法的三大基本规律是对立统一规律（核心）、质量互变规律、否定之否定规律。因果联系属于五对基本范畴之一。<\/p>","kgStatus":"covered","kgRefs":["c-dia-laws"],"opts":["对立统一规律","质量互变规律","否定之否定规律","因果规律"],"ans":[0,1,2]},{"id":"mock2-12","num":"12","type":"multi","score":"2分","stem":"真理与谬误的关系是","answerHtml":"<p><strong>（ABC）<\/strong><\/p><p>真理与谬误既相互对立（有严格的原则界限，D错），又相互依存、相比较而存在，并在一定条件下相互转化。<\/p>","kgStatus":"covered","kgRefs":["c-tr-err"],"opts":["相互对立","相互依存","在一定条件下相互转化","没有原则界限"],"ans":[0,1,2]},{"id":"mock2-13","num":"13","type":"multi","score":"2分","stem":"人民群众是历史的创造者，表现在","answerHtml":"<p><strong>（ABC）<\/strong><\/p><p>人民群众创造历史的三重决定作用：社会物质财富的创造者、社会精神财富的创造者、社会变革的决定力量。D“意志决定历史方向”属于唯心史观错误表述。<\/p>","kgStatus":"covered","kgRefs":["c-ms-role","s-mr-1","s-mr-2","s-mr-3"],"opts":["人民群众是社会物质财富的创造者","人民群众是社会精神财富的创造者","人民群众是社会变革的决定力量","人民群众的意志决定历史发展方向"],"ans":[0,1,2]},{"id":"mock2-14","num":"14","type":"multi","score":"2分","stem":"资本主义意识形态的本质是","answerHtml":"<p><strong>（AB）<\/strong><\/p><p>资本主义意识形态本质上是资本主义社会条件下的观念上层建筑，是为资本主义社会形态的经济基础服务的，是资产阶级的阶级意识的集中体现。<\/p>","kgStatus":"covered","kgRefs":["c-st-ideo"],"opts":["为资本主义经济基础服务","资产阶级的阶级意识","超阶级的普世价值","具有历史进步性的思想体系"],"ans":[0,1]},{"id":"mock2-15","num":"15","type":"multi","score":"2分","stem":"社会主义发展道路多样性的原因在于","answerHtml":"<p><strong>（ABC）<\/strong><\/p><p>各国生产力发展状况和社会发展阶段不同、历史文化传统不同、时代和实践不断发展（国际环境不同），决定了社会主义发展道路必然具有多样性。D 错误。<\/p>","kgStatus":"out_of_scope","kgRefs":["s-intro-comp-3"],"opts":["各国生产力发展状况不同","各国历史文化传统不同","各国所处国际环境不同","马克思主义基本原理已经过时"],"ans":[0,1,2],"kgGapNote":"超纲提示：本课程期末考纲为【导论—第五章】。本题「社会主义发展道路多样性的原因」属于教材第六章「社会主义的发展及其规律」，不在前 5 章考纲范围内。"}]},{"name":"三、简答题（3 小题，每题 7 分，共 21 分）","items":[{"id":"mock2-16","num":"16","type":"subj","score":"7分","stem":"简述矛盾普遍性与特殊性的辩证关系及其方法论意义。","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① 普遍性即共性，特殊性即个性，二者相互联结、相互区别；<\/p><p>② <strong>普遍性寓于特殊性之中<\/strong>，特殊性中包含普遍性，二者在一定条件下相互转化；<\/p><p>③ <strong>方法论意义<\/strong>：坚持共性与个性、一般与个别的统一，做到具体问题具体分析，反对教条主义和经验主义。<\/p>","kgStatus":"covered","kgRefs":["c-ctr-ess","c-ctr-us"]},{"id":"mock2-17","num":"17","type":"subj","score":"7分","stem":"简述社会存在与社会意识的辩证关系。","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① <strong>社会存在决定社会意识<\/strong>，社会意识是社会存在的反映；<\/p><p>② <strong>社会意识具有相对独立性<\/strong>，对社会存在具有能动的反作用；<\/p><p>③ 先进的社会意识促进社会发展，落后的社会意识阻碍社会发展。<\/p>","kgStatus":"covered","kgRefs":["c-hs-rel","c-hs-ind"]},{"id":"mock2-18","num":"18","type":"subj","score":"7分","stem":"简述劳动力成为商品的基本条件。","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① 劳动者具有<strong>人身自由<\/strong>，能够自由支配自己的劳动力；<\/p><p>② 劳动者<strong>丧失生产资料和生活资料<\/strong>，除劳动力外一无所有，只能靠出卖劳动力为生。<\/p>","kgStatus":"covered","kgRefs":["c-lp-cond"]}]},{"name":"四、辨析题（2 小题，每题 8 分，共 16 分）","items":[{"id":"mock2-19","num":"19","type":"subj","score":"8分","stem":"“真理多元论是正确的，因为不同的人对同一事物可以有不同的正确认识。”","answerHtml":"<p><strong>该观点错误。<\/strong><\/p><p>① 真理是主观与客观相符合，真理的根本属性是<strong>客观性<\/strong>；<\/p><p>② 真理具有<strong>一元性<\/strong>，对同一对象的真理性认识只有一个，不同认识中至多有一种是真理；<\/p><p>③ “真理多元论”混淆了真理的客观性与认识的主体性，必然导致相对主义。<\/p>","kgStatus":"covered","kgRefs":["c-tr-obj"]},{"id":"mock2-20","num":"20","type":"subj","score":"8分","stem":"“经济全球化就是全球资本主义化，因此应当全盘拒绝。”","answerHtml":"<p><strong>该观点片面。<\/strong><\/p><p>① 经济全球化是社会生产力和科技进步的必然结果，具有客观必然性；<\/p><p>② 当今全球化确实由发达资本主义国家主导，带有资本主义性质，存在不合理不公正之处；<\/p><p>③ 应积极参与全球化，推动构建开放型世界经济，促进全球化朝着更加开放、包容、普惠、平衡、共赢的方向发展，而不是全盘拒绝。<\/p>","kgStatus":"covered","kgRefs":["s-glb-2","c-mn-glb"]}]},{"name":"五、论述题（1 小题，共 13 分）","items":[{"id":"mock2-21","num":"21","type":"subj","score":"13分","stem":"阅读材料，回答问题。<br><strong>材料：<\/strong>某地推进乡村振兴，起初照搬外地经验，搞“千村一面”的民宿和观光农业，结果水土不服、效益不佳。后来当地立足自身资源禀赋，发展特色种植和农产品深加工，并把党支部建在产业链上，村集体经济和农民收入明显提高。<br>结合材料，运用矛盾普遍性与特殊性、生产力与生产关系辩证关系的原理，分析该地做法转变的哲学依据。","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① <strong>矛盾具有特殊性<\/strong>，要求具体问题具体分析，照搬外地经验违背了这一要求；<\/p><p>② <strong>矛盾普遍性与特殊性相互联结<\/strong>，应把一般经验与本地实际结合起来；<\/p><p>③ <strong>生产力决定生产关系，生产关系反作用于生产力<\/strong>，把党支部建在产业链上调整了生产关系，适应并促进了生产力发展；<\/p><p>④ 生产关系变革必须适合生产力状况，不能脱离实际盲目求大求全；<\/p><p>⑤ 坚持实事求是的思想路线，因地制宜、分类施策。<\/p>","kgStatus":"covered","kgRefs":["c-ctr-ess","c-bm-pfpr"]}]}]},{"id":"2026-mock-3","group":"mock","shortTitle":"模拟试题（三）","title":"哈尔滨工业大学 马克思主义基本原理 模拟试题（三）","campus":"模拟","year":2026,"meta":"模拟卷（原卷带完整答案） | 单选10 + 多选5 + 简答3 + 辨析2 + 论述1 | 满分 70 分","notice":"来源：哈工大马原模拟试题（三）（卷面满分 70 分，120 分钟）。注：单选第 10 题与多选第 15 题涉及教材第六章（马克思主义政党、社会主义基本特征），已按前 5 章考纲标出超纲提示。","sections":[{"name":"一、单项选择题（10 小题，每题 1 分，共 10 分）","items":[{"id":"mock3-1","num":"1","type":"single","score":"1分","stem":"物质的唯一特性是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>客观实在性是物质的唯一特性（运动是物质的根本属性和存在方式，注意区分“唯一特性”与“根本属性”）。<\/p>","kgStatus":"covered","kgRefs":["c-mat-uniq"],"opts":["运动性","客观实在性","可知性","矛盾性"],"ans":[1]},{"id":"mock3-2","num":"2","type":"single","score":"1分","stem":"“人不能两次踏进同一条河流”与“人一次也不能踏进同一条河流”的区别在于","answerHtml":"<p><strong>（B）<\/strong><\/p><p>前者（赫拉克利特）承认绝对运动与相对静止的统一；后者（克拉底鲁）片面夸大绝对运动、彻底否认相对静止，陷入相对主义诡辩论。<\/p>","kgStatus":"covered","kgRefs":["s-rs-2","c-mat-rest"],"opts":["是否承认运动的绝对性","是否承认相对静止","是否承认物质的存在","是否承认意识的能动性"],"ans":[1]},{"id":"mock3-3","num":"3","type":"single","score":"1分","stem":"矛盾的基本属性是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>同一性（相对、有条件）和斗争性（绝对、无条件）是矛盾的两种基本属性。<\/p>","kgStatus":"covered","kgRefs":["c-ctr-attr"],"opts":["普遍性与特殊性","同一性与斗争性","主要方面与次要方面","内因与外因"],"ans":[1]},{"id":"mock3-4","num":"4","type":"single","score":"1分","stem":"否定之否定规律揭示的是","answerHtml":"<p><strong>（C）<\/strong><\/p><p>三大规律对应口诀：对立统一→源泉和动力；质量互变→形式和状态；否定之否定→方向和道路（前进性与曲折性统一）。<\/p>","kgStatus":"covered","kgRefs":["s-neg-2","c-neg-law"],"opts":["事物发展的源泉和动力","事物发展的形式和状态","事物发展的方向和道路","事物发展的普遍联系"],"ans":[2]},{"id":"mock3-5","num":"5","type":"single","score":"1分","stem":"实践的基本特征不包括","answerHtml":"<p><strong>（D）<\/strong><\/p><p>实践的三大基本特征是客观实在性（直接现实性）、自觉能动性、社会历史性，不包括“主观随意性”。<\/p>","kgStatus":"covered","kgRefs":["c-pr-char"],"opts":["客观物质性","自觉能动性","社会历史性","主观随意性"],"ans":[3]},{"id":"mock3-6","num":"6","type":"single","score":"1分","stem":"价值评价的根本标准是","answerHtml":"<p><strong>（C）<\/strong><\/p><p>价值评价虽有主体性，但并非主观随意，其根本标准是看是否符合社会发展规律、是否促进社会进步和人的自由全面发展（是否符合人民群众的根本利益）。<\/p>","kgStatus":"covered","kgRefs":["s-val-judge","c-val-core"],"opts":["是否符合主体的需要和利益","是否与客体属性相一致","是否促进社会进步和人的发展","是否得到多数人认可"],"ans":[2]},{"id":"mock3-7","num":"7","type":"single","score":"1分","stem":"社会形态更替的统一性表现在","answerHtml":"<p><strong>（B）<\/strong><\/p><p>社会形态更替的统一性表现为人类社会总体上遵循从低级到高级（五种社会形态依次更替）的一般规律；但具体到某一民族国家，可以存在跨越发展（多样性）。<\/p>","kgStatus":"covered","kgRefs":["c-bm-form"],"opts":["各国都经历完全相同的发展道路","人类社会总体上都遵循由低级到高级的发展顺序","每个国家都必须经历五种社会形态","社会形态的更替是自然而然的"],"ans":[1]},{"id":"mock3-8","num":"8","type":"single","score":"1分","stem":"剩余价值率反映的是","answerHtml":"<p><strong>（A）<\/strong><\/p><p>剩余价值率 m' = m / v（剩余价值与可变资本的比率），准确反映资本家对工人的剥削程度。<\/p>","kgStatus":"covered","kgRefs":["s-sv-ess","c-sv-core"],"opts":["资本家对工人的剥削程度","资本的价值增殖程度","资本的周转速度","资本的构成状况"],"ans":[0]},{"id":"mock3-9","num":"9","type":"single","score":"1分","stem":"资本有机构成提高的直接后果是","answerHtml":"<p><strong>（B）<\/strong><\/p><p>随着资本积累和资本有机构成 c:v 不断提高，可变资本（购买劳动力部分）比重相对下降，对劳动力的需求相对减少，直接导致相对过剩人口（失业）的形成。<\/p>","kgStatus":"covered","kgRefs":["s-acc-2","c-cap-acc"],"opts":["利润率提高","相对过剩人口形成","剩余价值率下降","资本周转加快"],"ans":[1]},{"id":"mock3-10","num":"10","type":"single","score":"1分","stem":"马克思主义政党产生的阶级基础是","answerHtml":"<p><strong>（A）<\/strong><\/p><p>马克思主义政党是工人阶级先锋队，其产生的阶级基础是工人运动（无产阶级反对资产阶级的斗争）的发展，思想基础是马克思主义的传播。<\/p>","kgStatus":"out_of_scope","kgRefs":["s-intro-comp-3"],"opts":["无产阶级反对资产阶级的斗争","空想社会主义思潮","资产阶级民主运动","小资产阶级的改良运动"],"ans":[0],"kgGapNote":"超纲提示：本课程期末考纲为【导论—第五章】。本题「马克思主义政党产生的阶级基础」属于教材第六章内容，不在前 5 章考纲范围内。"}]},{"name":"二、多项选择题（5 小题，每题 2 分，共 10 分）","items":[{"id":"mock3-11","num":"11","type":"multi","score":"2分","stem":"意识的能动作用表现在","answerHtml":"<p><strong>（ABC）<\/strong><\/p><p>意识能动作用四大表现（口诀“目·创·实·调”）：目的性和计划性、创造性、指导实践改造客观世界、调控人的行为和生理活动。D 错误：意识不能“直接”改变客观事物，必须通过实践。<\/p>","kgStatus":"covered","kgRefs":["c-cons-act"],"opts":["意识活动具有目的性和计划性","意识活动具有创造性","意识对人的生理活动具有调控作用","意识能够直接改变客观事物"],"ans":[0,1,2]},{"id":"mock3-12","num":"12","type":"multi","score":"2分","stem":"下列属于辩证否定观内容的有","answerHtml":"<p><strong>（ABC）<\/strong><\/p><p>辩证否定观认为：否定是事物的自我否定、是发展的环节和联系的环节，实质是“扬弃”（既克服又保留），而非全盘抛弃（D 为形而上学否定观）。<\/p>","kgStatus":"covered","kgRefs":["s-neg-1","c-neg-law"],"opts":["否定是事物的自我否定","否定是事物发展的环节","否定是事物联系的环节","否定就是全盘抛弃"],"ans":[0,1,2]},{"id":"mock3-13","num":"13","type":"multi","score":"2分","stem":"认识运动的基本规律包括","answerHtml":"<p><strong>（ABC）<\/strong><\/p><p>认识运动包括两次飞跃（从实践到认识、从认识到实践）以及实践、认识、再实践、再认识的不断反复和无限发展。D“一次完成”错误。<\/p>","kgStatus":"covered","kgRefs":["c-leap-law"],"opts":["从实践到认识","从认识到实践","认识运动的不断反复和无限发展","认识可以一次完成"],"ans":[0,1,2]},{"id":"mock3-14","num":"14","type":"multi","score":"2分","stem":"资本周转速度的影响因素有","answerHtml":"<p><strong>（ABC）<\/strong><\/p><p>影响资本周转快慢的两个关键因素：一是资本周转时间的长短（生产时间+流通时间）；二是生产资本的构成，即固定资本和流动资本的比例。D 无关。<\/p>","kgStatus":"covered","kgRefs":["c-cap-cyc"],"opts":["周转时间的长短","固定资本与流动资本的比例","生产资本的构成","资本家的个人偏好"],"ans":[0,1,2]},{"id":"mock3-15","num":"15","type":"multi","score":"2分","stem":"社会主义社会的基本特征包括","answerHtml":"<p><strong>（ABC）<\/strong><\/p><p>社会主义的本质与基本特征包括解放和发展生产力、消灭剥削、消除两极分化、最终达到共同富裕。D“完全的按需分配”是共产主义社会（第七章）的特征。<\/p>","kgStatus":"out_of_scope","kgRefs":["s-intro-comp-3"],"opts":["解放和发展生产力","消灭剥削、消除两极分化","最终达到共同富裕","实行完全的按需分配"],"ans":[0,1,2],"kgGapNote":"超纲提示：本课程期末考纲为【导论—第五章】。本题「社会主义社会的基本特征」属于教材第六章内容，不在前 5 章考纲范围内。"}]},{"name":"三、简答题（3 小题，每题 7 分，共 21 分）","items":[{"id":"mock3-16","num":"16","type":"subj","score":"7分","stem":"简述量变与质变的辩证关系及其现实意义。","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① <strong>量变是质变的必要准备<\/strong>，<strong>质变是量变的必然结果<\/strong>；<\/p><p>② <strong>量变与质变相互渗透<\/strong>（总量变中有部分质变，质变中有量的扩张）；<\/p><p>③ <strong>现实意义<\/strong>：既要重视量的积累，又要抓住时机促成质变；反对急躁冒进和裹足不前。<\/p>","kgStatus":"covered","kgRefs":["c-qty-rel"]},{"id":"mock3-17","num":"17","type":"subj","score":"7分","stem":"简述实践是检验真理的唯一标准。","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① 真理是主观与客观相符合，检验标准不能是主观的；<\/p><p>② <strong>实践具有直接现实性<\/strong>，能把主观认识与客观实际相对照；<\/p><p>③ 逻辑证明是重要辅助手段，但不能代替实践标准；<\/p><p>④ 实践标准是<strong>确定性与不确定性<\/strong>的统一。<\/p>","kgStatus":"covered","kgRefs":["c-tr-std","c-tr-prf","c-tr-det"]},{"id":"mock3-18","num":"18","type":"subj","score":"7分","stem":"简述社会形态更替的必然性与人们历史选择性的关系。","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① 生产力与生产关系的矛盾运动决定社会形态更替的<strong>客观必然性<\/strong>；<\/p><p>② 人们可以在既定条件下进行<strong>历史选择<\/strong>，选择符合自身利益和生产力发展要求的社会形态；<\/p><p>③ 历史选择性以必然性为基础，不能违背客观规律；必然性则通过人们的历史选择性得以实现。<\/p>","kgStatus":"covered","kgRefs":["c-bm-form"]}]},{"name":"四、辨析题（2 小题，每题 8 分，共 16 分）","items":[{"id":"mock3-19","num":"19","type":"subj","score":"8分","stem":"“意识是对客观存在的反映，因此意识的内容和形式都是客观的。”","answerHtml":"<p><strong>该观点错误。<\/strong><\/p><p>① 意识的<strong>内容是客观的<\/strong>，来源于客观存在；<\/p><p>② 意识的<strong>形式是主观的<\/strong>，表现为感觉、表象、概念等主观形式；<\/p><p>③ 意识是客观内容与主观形式的统一，把形式也说成客观的，混淆了二者的区别。<\/p>","kgStatus":"covered","kgRefs":["s-ce-2","c-cons-ess"]},{"id":"mock3-20","num":"20","type":"subj","score":"8分","stem":"“资本周转速度越快，资本家获得的剩余价值就越多，所以资本周转越快越好。”","answerHtml":"<p><strong>该观点片面。<\/strong><\/p><p>① 加快资本周转可以增加年剩余价值量、提高年剩余价值率；<\/p><p>② 但周转速度受生产时间、流通时间、固定资本与流动资本构成等客观条件制约，不能任意提高；<\/p><p>③ 片面追求周转速度可能导致产品质量下降、安全事故等问题。<\/p>","kgStatus":"covered","kgRefs":["c-cap-cyc"]}]},{"name":"五、论述题（1 小题，共 13 分）","items":[{"id":"mock3-21","num":"21","type":"subj","score":"13分","stem":"阅读材料，回答问题。<br><strong>材料：<\/strong>近年来，人工智能快速迭代，既提高了生产效率，也带来就业结构调整、数据安全、算法歧视等问题。有人认为，技术本身无所谓善恶，问题都出在“人”身上；也有人认为，应当限制人工智能的发展以规避风险。<br>结合材料，运用唯物史观关于科学技术作用以及真理与价值辩证关系的原理，谈谈你的看法。","answerHtml":"<p><strong>参考要点：<\/strong><\/p><p>① <strong>科学技术是推动社会发展的革命性力量<\/strong>，属于生产力范畴，其作用受社会制度和社会条件制约；<\/p><p>② 技术本身具有工具性，但其应用后果取决于社会制度和价值导向，不能简单归因于“人”；<\/p><p>③ <strong>真理与价值辩证统一<\/strong>，认识和应用技术既要符合客观规律（真理尺度），又要符合人类根本利益（价值尺度）；<\/p><p>④ 应当通过完善法律法规、伦理规范和社会治理，引导人工智能向善发展，而不是因噎废食；<\/p><p>⑤ 坚持以人民为中心，让科技进步成果惠及全体人民。<\/p>","kgStatus":"covered","kgRefs":["c-dyn-tech","c-tv-uni"]}]}]}];
+const KG_NODES = {"root":{"title":"马克思主义基本原理 · 概念推演图谱","page":"全 10 页","chap":"马克思主义基本原理 · 概念推演图谱"},"p-intro":{"title":"一、总论：马克思主义理论体系","page":"第 1 页","chap":"一、总论"},"t-intro-core":{"title":"体系定义与创立根基","page":"第 1 页","chap":"一、总论"},"c-intro-def":{"title":"马克思主义的科学内涵","page":"第 1 页","chap":"一、总论"},"s-intro-def-1":{"title":"一般规律学说","page":"第 1 页","chap":"一、总论"},"s-intro-def-2":{"title":"共产主义学说","page":"第 1 页","chap":"一、总论"},"s-intro-def-3":{"title":"人类解放学说","page":"第 1 页","chap":"一、总论"},"s-intro-def-4":{"title":"指导思想与行动指南","page":"第 1 页","chap":"一、总论"},"c-intro-src":{"title":"三大理论来源","page":"第 1 页","chap":"一、总论"},"s-intro-src-1":{"title":"德国古典哲学","page":"第 1 页","chap":"一、总论"},"s-intro-src-2":{"title":"英国古典政治经济学","page":"第 1 页","chap":"一、总论"},"s-intro-src-3":{"title":"英法空想社会主义","page":"第 1 页","chap":"一、总论"},"c-intro-mark":{"title":"创立标志：1848《共产党宣言》","page":"第 1 页","chap":"一、总论"},"c-intro-comp":{"title":"三大组成部分","page":"第 1 页","chap":"一、总论"},"s-intro-comp-1":{"title":"马克思主义哲学（第1–3章）","page":"第 1 页","chap":"一、总论"},"s-intro-comp-2":{"title":"马克思主义政治经济学（第4–5章）","page":"第 1 页","chap":"一、总论"},"s-intro-comp-3":{"title":"科学社会主义（理论归宿）","page":"第 1 页","chap":"一、总论"},"t-intro-feat":{"title":"基本特征与学习方法","page":"第 1 页","chap":"一、总论"},"c-intro-feat":{"title":"四大基本特征（科·人·实·发）","page":"第 1 页","chap":"一、总论"},"s-intro-f1":{"title":"科学性","page":"第 1 页","chap":"一、总论"},"s-intro-f2":{"title":"人民性","page":"第 1 页","chap":"一、总论"},"s-intro-f3":{"title":"实践性（首要、基本观点）","page":"第 1 页","chap":"一、总论"},"s-intro-f4":{"title":"发展性","page":"第 1 页","chap":"一、总论"},"c-intro-study":{"title":"正确态度与四条学习方法","page":"第 1 页","chap":"一、总论"},"p-mat":{"title":"二、唯物论：世界是什么？（物质与意识）","page":"第 1–2 页","chap":"二、唯物论"},"t-mat-prob":{"title":"哲学基本问题与派别分野","page":"第 1 页","chap":"二、唯物论"},"c-phil-prob":{"title":"哲学含义与基本问题","page":"第 1 页","chap":"二、唯物论"},"s-prob-1":{"title":"第一方面：何者第一性（本源问题）","page":"第 1 页","chap":"二、唯物论"},"s-prob-1-ex":{"title":"★ 真题补遗：古文命题派别速判","page":"真题补遗","chap":"二、唯物论"},"s-prob-2":{"title":"第二方面：有无同一性（认识问题）","page":"第 1 页","chap":"二、唯物论"},"t-mat-matter":{"title":"物质观与存在方式（动·静·时空）","page":"第 1 页","chap":"二、唯物论"},"c-mat-stage":{"title":"唯物主义物质观三阶段","page":"第 1 页","chap":"二、唯物论"},"s-ms-1":{"title":"① 古代朴素唯物主义","page":"第 1 页","chap":"二、唯物论"},"s-ms-2":{"title":"② 近代形而上学唯物主义","page":"第 1 页","chap":"二、唯物论"},"s-ms-3":{"title":"③ 辩证唯物主义物质观","page":"第 1 页","chap":"二、唯物论"},"c-mat-uniq":{"title":"物质唯一特性：客观实在性","page":"第 1 页","chap":"二、唯物论"},"c-mat-mean":{"title":"马克思主义物质范畴四大意义","page":"第 1 页","chap":"二、唯物论"},"c-mat-move":{"title":"物质与运动不可分割","page":"第 1 页","chap":"二、唯物论"},"s-mv-err":{"title":"割裂两者的两种错误","page":"第 1 页","chap":"二、唯物论"},"c-mat-rest":{"title":"绝对运动与相对静止辩证统一","page":"第 1 页","chap":"二、唯物论"},"s-rs-1":{"title":"相对静止的两种情形","page":"第 1 页","chap":"二、唯物论"},"s-rs-2":{"title":"★ 真题高频：割裂动静的两种极端","page":"第 1 页","chap":"二、唯物论"},"c-mat-st":{"title":"时间与空间（物质运动存在形式）","page":"第 1 页","chap":"二、唯物论"},"s-st-t":{"title":"时间：持续性、顺序性（一维性）","page":"第 1 页","chap":"二、唯物论"},"s-st-s":{"title":"空间：广延性、伸张性（三维性）","page":"第 1 页","chap":"二、唯物论"},"s-st-o":{"title":"客观性与不可分离性","page":"第 1 页","chap":"二、唯物论"},"t-mat-cons":{"title":"意识观与规律能动性","page":"第 2 页","chap":"二、唯物论"},"c-cons-rel":{"title":"物质决定意识与意识能动反作用","page":"第 2 页","chap":"二、唯物论"},"c-cons-ess":{"title":"意识的起源与本质","page":"第 2 页","chap":"二、唯物论"},"s-ce-1":{"title":"起源：自然界 + 社会历史产物","page":"第 2 页","chap":"二、唯物论"},"s-ce-2":{"title":"本质：客观内容 + 主观形式","page":"第 2 页","chap":"二、唯物论"},"c-cons-act":{"title":"意识的能动作用（目·创·实·调）","page":"第 2 页","chap":"二、唯物论"},"s-ca-1":{"title":"① 目的性和计划性","page":"第 2 页","chap":"二、唯物论"},"s-ca-2":{"title":"② 创造性","page":"第 2 页","chap":"二、唯物论"},"s-ca-3":{"title":"③ 指导实践改造客观世界","page":"第 2 页","chap":"二、唯物论"},"s-ca-4":{"title":"④ 调控人的行为和生理活动","page":"第 2 页","chap":"二、唯物论"},"c-law-subj":{"title":"客观规律性与主观能动性辩证统一","page":"第 2 页","chap":"二、唯物论"},"c-law-cond":{"title":"正确发挥主观能动性的三条件","page":"第 2 页","chap":"二、唯物论"},"c-world-uni":{"title":"总结论：世界的物质统一性","page":"第 2 页","chap":"二、唯物论"},"p-dia":{"title":"三、唯物辩证法：世界怎么样？（联系·发展·规律）","page":"第 2–3 页","chap":"三、唯物辩证法"},"t-dia-feat":{"title":"两大总特征：普遍联系与永恒发展","page":"第 2 页","chap":"三、唯物辩证法"},"c-dia-ov":{"title":"总观点总特征：联系与发展","page":"第 2 页","chap":"三、唯物辩证法"},"s-dia-vs-meta":{"title":"★ 真题补遗：辩证法与形而上学四对立","page":"真题补遗","chap":"三、唯物辩证法"},"c-link-def":{"title":"联系的定义","page":"第 2 页","chap":"三、唯物辩证法"},"c-link-char":{"title":"联系四大特点（客·普·多·条）","page":"第 2 页","chap":"三、唯物辩证法"},"s-lc-1":{"title":"客观性（人造联系同样客观）","page":"第 2 页","chap":"三、唯物辩证法"},"s-lc-2":{"title":"普遍性（非无条件任意相连）","page":"第 2 页","chap":"三、唯物辩证法"},"s-lc-3":{"title":"多样性与条件性","page":"第 2 页","chap":"三、唯物辩证法"},"c-dev-def":{"title":"发展的定义（前进上升运动）","page":"第 2 页","chap":"三、唯物辩证法"},"c-dev-ess":{"title":"发展的实质（新产生、旧灭亡）","page":"第 2 页","chap":"三、唯物辩证法"},"c-dev-new":{"title":"新事物与旧事物的判定标准","page":"第 2 页","chap":"三、唯物辩证法"},"c-dev-inv":{"title":"新事物不可战胜的三大原因","page":"第 2 页","chap":"三、唯物辩证法"},"t-dia-contra":{"title":"核心规律：对立统一规律（矛盾）","page":"第 2–3 页","chap":"三、唯物辩证法"},"c-dia-laws":{"title":"三大基本规律总览","page":"第 2 页","chap":"三、唯物辩证法"},"c-ctr-def":{"title":"矛盾的定义（对立统一）","page":"第 2 页","chap":"三、唯物辩证法"},"c-ctr-attr":{"title":"矛盾基本属性：同一性与斗争性","page":"第 2 页","chap":"三、唯物辩证法"},"s-ca-id":{"title":"同一性（相对、有条件）","page":"第 2 页","chap":"三、唯物辩证法"},"s-ca-st":{"title":"斗争性（绝对、无条件）","page":"第 2 页","chap":"三、唯物辩证法"},"c-ctr-role":{"title":"同一性与斗争性在发展中的作用","page":"第 2 页","chap":"三、唯物辩证法"},"c-ctr-us":{"title":"矛盾的普遍性与特殊性","page":"第 3 页","chap":"三、唯物辩证法"},"s-cus-1":{"title":"普遍性（共性：事事有、时时有）","page":"第 3 页","chap":"三、唯物辩证法"},"s-cus-2":{"title":"特殊性（个性：具体问题具体分析）","page":"第 3 页","chap":"三、唯物辩证法"},"c-ctr-ess":{"title":"矛盾问题精髓：普特辩证统一","page":"第 3 页","chap":"三、唯物辩证法"},"c-ctr-main":{"title":"主次矛盾与矛盾主次方面","page":"第 3 页","chap":"三、唯物辩证法"},"c-ctr-two":{"title":"“两点论”与“重点论”统一","page":"第 3 页","chap":"三、唯物辩证法"},"t-dia-other":{"title":"质量互变、否定之否定与五对范畴","page":"第 3 页","chap":"三、唯物辩证法"},"c-qty-def":{"title":"质、量、度与适度原则","page":"第 3 页","chap":"三、唯物辩证法"},"s-qty-zy":{"title":"★ 真题补遗：中庸之道的哲学内涵","page":"真题补遗","chap":"三、唯物辩证法"},"c-qty-rel":{"title":"量变与质变的辩证关系","page":"第 3 页","chap":"三、唯物辩证法"},"c-neg-law":{"title":"否定之否定规律（扬弃·螺旋上升）","page":"第 3 页","chap":"三、唯物辩证法"},"s-neg-1":{"title":"辩证否定观实质：扬弃","page":"第 3 页","chap":"三、唯物辩证法"},"s-neg-2":{"title":"前进性与曲折性统一","page":"第 3 页","chap":"三、唯物辩证法"},"c-cat-5":{"title":"五对基本环节（范畴）展开","page":"第 3 页","chap":"三、唯物辩证法"},"s-cat-1":{"title":"1. 内容与形式","page":"第 3 页","chap":"三、唯物辩证法"},"s-cat-2":{"title":"2. ★ 本质与现象（含假象辨析）","page":"真题补遗","chap":"三、唯物辩证法"},"s-cat-3":{"title":"3. 原因与结果","page":"第 3 页","chap":"三、唯物辩证法"},"s-cat-4":{"title":"4. ★ 必然与偶然（对立统一展开）","page":"真题补遗","chap":"三、唯物辩证法"},"s-cat-5":{"title":"5. 现实与可能","page":"第 3 页","chap":"三、唯物辩证法"},"c-dia-func":{"title":"唯物辩证法的本质特征与认识功能","page":"第 3 页","chap":"三、唯物辩证法"},"p-epi":{"title":"四、认识论：如何认识与改造世界？","page":"第 3–5 页","chap":"四、认识论"},"t-epi-prac":{"title":"实践观与认识本质","page":"第 3–4 页","chap":"四、认识论"},"c-pr-def":{"title":"实践的定义","page":"第 3 页","chap":"四、认识论"},"c-pr-char":{"title":"实践三大基本特征","page":"第 3 页","chap":"四、认识论"},"s-pc-1":{"title":"客观实在性（直接现实性）","page":"第 3 页","chap":"四、认识论"},"s-pc-2":{"title":"自觉能动性","page":"第 3 页","chap":"四、认识论"},"s-pc-3":{"title":"社会历史性","page":"第 3 页","chap":"四、认识论"},"c-pr-str":{"title":"实践基本结构（主体·客体·中介）","page":"第 3 页","chap":"四、认识论"},"s-ps-1":{"title":"实践主体（只能是人）","page":"第 3 页","chap":"四、认识论"},"s-ps-2":{"title":"实践客体与中介","page":"第 3 页","chap":"四、认识论"},"c-pr-form":{"title":"实践三种基本形式","page":"第 3 页","chap":"四、认识论"},"c-pr-dec":{"title":"实践对认识的决定作用（来·动·目·标）","page":"第 3 页","chap":"四、认识论"},"s-pd-exp":{"title":"★ 真题补遗：直接经验与间接经验","page":"真题补遗","chap":"四、认识论"},"c-kn-ess":{"title":"认识的本质（能动反映论）","page":"第 4 页","chap":"四、认识论"},"c-kn-feat":{"title":"辩证唯物主义认识论两大特点","page":"第 4 页","chap":"四、认识论"},"t-epi-leap":{"title":"认识运动全过程（两次飞跃）","page":"第 4 页","chap":"四、认识论"},"c-leap-1":{"title":"感性认识与理性认识辩证关系","page":"第 4 页","chap":"四、认识论"},"s-l1-sens":{"title":"感性认识（感觉·知觉·表象）","page":"第 4 页","chap":"四、认识论"},"s-l1-rat":{"title":"理性认识（概念·判断·推理）","page":"第 4 页","chap":"四、认识论"},"s-l1-irr":{"title":"★ 真题补遗：理性因素与非理性因素","page":"真题补遗","chap":"四、认识论"},"c-leap-cond":{"title":"感性上升到理性的两大条件","page":"第 4 页","chap":"四、认识论"},"c-leap-2":{"title":"第二次飞跃：从认识到实践","page":"第 4 页","chap":"四、认识论"},"c-leap-law":{"title":"实践与认识辩证运动总规律","page":"第 4 页","chap":"四、认识论"},"s-leap-mass":{"title":"★ 真题补遗：认识论与党的群众路线","page":"真题补遗","chap":"四、认识论"},"t-epi-tv":{"title":"真理尺度与价值尺度","page":"第 4–5 页","chap":"四、认识论"},"c-tr-def":{"title":"真理的定义","page":"第 4 页","chap":"四、认识论"},"c-tr-obj":{"title":"真理的客观性与一元性","page":"第 4 页","chap":"四、认识论"},"c-tr-ar":{"title":"真理的绝对性与相对性（辩证法）","page":"第 4 页","chap":"四、认识论"},"s-tar-a":{"title":"绝对性（确定性 + 无限性）","page":"第 4 页","chap":"四、认识论"},"s-tar-r":{"title":"相对性（有待扩展 + 有待深化）","page":"第 4 页","chap":"四、认识论"},"s-tar-u":{"title":"辩证统一（只能从相对向绝对转化）","page":"第 4 页","chap":"四、认识论"},"c-tr-err":{"title":"真理与谬误的辩证转化","page":"第 4 页","chap":"四、认识论"},"c-tr-std":{"title":"真理检验标准：实践唯一标准","page":"第 4 页","chap":"四、认识论"},"c-tr-prf":{"title":"实践是唯一标准的证明（含逻辑补充）","page":"第 4 页","chap":"四、认识论"},"c-tr-det":{"title":"实践标准的确定性与不确定性","page":"第 4–5 页","chap":"四、认识论"},"c-val-def":{"title":"价值的定义","page":"第 5 页","chap":"四、认识论"},"c-val-char":{"title":"价值四大基本特性（主·客·多·社）","page":"第 5 页","chap":"四、认识论"},"c-val-core":{"title":"价值观与核心价值观","page":"第 5 页","chap":"四、认识论"},"s-val-judge":{"title":"★ 真题补遗：价值判断与价值选择","page":"真题补遗","chap":"四、认识论"},"c-tv-uni":{"title":"真理与价值在实践中的辩证统一","page":"第 5 页","chap":"四、认识论"},"t-epi-goal":{"title":"认识与改造世界的方法论归宿","page":"第 5 页","chap":"四、认识论"},"c-rw-rel":{"title":"认识世界与改造世界的辩证关系","page":"第 5 页","chap":"四、认识论"},"c-rw-free":{"title":"自由与必然（从必然走向自由）","page":"第 5 页","chap":"四、认识论"},"s-free-conf":{"title":"★ 真题补遗：《论语》“从心所欲，不逾矩”","page":"真题补遗","chap":"四、认识论"},"c-rw-req":{"title":"认识论根本要求：一切从实际出发","page":"第 5 页","chap":"四、认识论"},"c-rw-line":{"title":"党的思想路线核心：实事求是","page":"第 5 页","chap":"四、认识论"},"c-rw-inno":{"title":"守正创新与理论实践良性互动","page":"第 5 页","chap":"四、认识论"},"p-his":{"title":"五、唯物史观：人类社会如何演进？","page":"第 5–7 页","chap":"五、唯物史观"},"t-his-se":{"title":"社会存在与社会意识","page":"第 5–6 页","chap":"五、唯物史观"},"c-hs-prob":{"title":"历史观的基本问题","page":"第 5 页","chap":"五、唯物史观"},"c-hs-ideal":{"title":"唯心史观的两大根本缺陷","page":"第 5 页","chap":"五、唯物史观"},"c-hs-se":{"title":"社会存在与社会意识构成","page":"第 5 页","chap":"五、唯物史观"},"s-se-1":{"title":"社会存在三要素（物质生产方式决定）","page":"第 5 页","chap":"五、唯物史观"},"s-se-2":{"title":"社会意识：意识形态 vs 非意识形态","page":"第 5 页","chap":"五、唯物史观"},"c-hs-rel":{"title":"社会存在与社会意识辩证关系","page":"第 5 页","chap":"五、唯物史观"},"c-hs-ind":{"title":"社会意识的相对独立性（3大表现）","page":"第 6 页","chap":"五、唯物史观"},"s-si-1":{"title":"① 不同步性与不平衡性","page":"第 6 页","chap":"五、唯物史观"},"s-si-2":{"title":"② 内部相互影响与历史继承性","page":"第 6 页","chap":"五、唯物史观"},"s-si-3":{"title":"③ 对社会存在的能动反作用（最突出）","page":"第 6 页","chap":"五、唯物史观"},"t-his-bm":{"title":"社会基本矛盾、交往与社会形态","page":"第 6 页","chap":"五、唯物史观"},"c-bm-pair":{"title":"两对社会基本矛盾","page":"第 6 页","chap":"五、唯物史观"},"c-bm-law":{"title":"人类社会发展两条基本规律","page":"第 6 页","chap":"五、唯物史观"},"c-bm-pf":{"title":"生产力（三要素 + 第一生产力科技）","page":"第 6 页","chap":"五、唯物史观"},"c-bm-pr":{"title":"生产关系（所有制为核心）","page":"第 6 页","chap":"五、唯物史观"},"c-bm-pfpr":{"title":"生产力与生产关系辩证关系","page":"第 6 页","chap":"五、唯物史观"},"c-bm-ebsb":{"title":"经济基础与上层建筑矛盾运动","page":"第 6 页","chap":"五、唯物史观"},"c-bm-comm":{"title":"交往分类与四大作用","page":"第 6 页","chap":"五、唯物史观"},"c-bm-wh":{"title":"世界历史的形成与发展","page":"第 6 页","chap":"五、唯物史观"},"c-bm-form":{"title":"社会形态及更替四特点","page":"第 6 页","chap":"五、唯物史观"},"t-his-dyn":{"title":"社会历史发展的动力系统","page":"第 6–7 页","chap":"五、唯物史观"},"c-dyn-sys":{"title":"五大动力系统总览","page":"第 6 页","chap":"五、唯物史观"},"c-dyn-bm":{"title":"根本动力：社会基本矛盾作用","page":"第 6 页","chap":"五、唯物史观"},"c-dyn-main":{"title":"社会基本矛盾与社会主要矛盾","page":"第 7 页","chap":"五、唯物史观"},"c-dyn-cls":{"title":"阶级社会直接动力：阶级斗争","page":"第 7 页","chap":"五、唯物史观"},"c-dyn-rev":{"title":"根本质变：社会革命","page":"第 7 页","chap":"五、唯物史观"},"c-dyn-ref":{"title":"自我完善：社会改革（量变/部分质变）","page":"第 7 页","chap":"五、唯物史观"},"c-dyn-refm":{"title":"不拒绝改良但反对改良主义","page":"第 7 页","chap":"五、唯物史观"},"c-dyn-tech":{"title":"强大杠杆：科学技术革命（三大变革）","page":"第 7 页","chap":"五、唯物史观"},"c-dyn-cult":{"title":"精神支撑：文化三大作用","page":"第 7 页","chap":"五、唯物史观"},"t-his-mass":{"title":"历史的创造者（群众史观）","page":"第 7 页","chap":"五、唯物史观"},"c-ms-vs":{"title":"群众史观 vs 英雄史观","page":"第 7 页","chap":"五、唯物史观"},"c-ms-hero":{"title":"英雄史观的错误与三大根源","page":"第 7 页","chap":"五、唯物史观"},"c-ms-meth":{"title":"考察历史创造者的四条原则","page":"第 7 页","chap":"五、唯物史观"},"c-ms-role":{"title":"人民群众的决定作用（三大创造）","page":"第 7 页","chap":"五、唯物史观"},"s-mr-1":{"title":"① 社会物质财富的创造者","page":"第 7 页","chap":"五、唯物史观"},"s-mr-2":{"title":"② 社会精神财富的创造者","page":"第 7 页","chap":"五、唯物史观"},"s-mr-3":{"title":"③ 社会变革的决定力量","page":"第 7 页","chap":"五、唯物史观"},"c-ms-fig":{"title":"杰出人物的历史作用（时势造英雄）","page":"第 7 页","chap":"五、唯物史观"},"p-pol":{"title":"六、政治经济学：资本主义运行机制与垄断演进","page":"第 7–10 页","chap":"六、政治经济学"},"t-pol-val":{"title":"1. 劳动价值论（商品·货币·价值规律）","page":"第 7–8 页","chap":"六、政治经济学"},"c-gd-cond":{"title":"商品经济产生的两大历史条件","page":"第 7 页","chap":"六、政治经济学"},"c-gd-def":{"title":"商品的定义","page":"第 7 页","chap":"六、政治经济学"},"c-gd-two":{"title":"商品二因素（使用价值与价值）","page":"第 8 页","chap":"六、政治经济学"},"s-gt-u":{"title":"使用价值（自然属性）","page":"第 8 页","chap":"六、政治经济学"},"s-gt-v":{"title":"价值（社会属性·特有本质）","page":"第 8 页","chap":"六、政治经济学"},"c-gd-rel":{"title":"使用价值与价值的对立统一","page":"第 8 页","chap":"六、政治经济学"},"c-lb-two":{"title":"劳动二重性（政经枢纽）","page":"第 8 页","chap":"六、政治经济学"},"s-lt-c":{"title":"具体劳动 → 创造使用价值","page":"第 8 页","chap":"六、政治经济学"},"s-lt-a":{"title":"抽象劳动 → 形成商品价值","page":"第 8 页","chap":"六、政治经济学"},"c-vl-qty":{"title":"商品价值量（社会必要劳动时间）","page":"第 8 页","chap":"六、政治经济学"},"c-vl-prod":{"title":"价值量与劳动生产率成反比","page":"第 8 页","chap":"六、政治经济学"},"c-mn-ess":{"title":"货币的本质（固定一般等价物）","page":"第 8 页","chap":"六、政治经济学"},"c-mn-func":{"title":"货币五大职能","page":"第 8 页","chap":"六、政治经济学"},"s-mf-1":{"title":"① 价值尺度（基本职能·观念货币）","page":"第 8 页","chap":"六、政治经济学"},"s-mf-2":{"title":"② 流通手段（基本职能·现实货币）","page":"第 8 页","chap":"六、政治经济学"},"s-mf-3":{"title":"③ 贮藏手段","page":"第 8 页","chap":"六、政治经济学"},"s-mf-4":{"title":"④ 支付手段","page":"第 8 页","chap":"六、政治经济学"},"s-mf-5":{"title":"⑤ 世界货币","page":"第 8 页","chap":"六、政治经济学"},"c-law-val":{"title":"价值规律核心内容与客观要求","page":"第 8 页","chap":"六、政治经济学"},"c-law-form":{"title":"价值规律表现形式（价格围绕价值波动）","page":"第 8 页","chap":"六、政治经济学"},"c-law-pv":{"title":"价格与价值的关系","page":"第 8 页","chap":"六、政治经济学"},"c-law-eff":{"title":"价值规律三大积极作用与消极后果","page":"第 8 页","chap":"六、政治经济学"},"s-le-pos":{"title":"积极作用（3点）","page":"第 8 页","chap":"六、政治经济学"},"s-le-neg":{"title":"消极后果（3点）","page":"第 8 页","chap":"六、政治经济学"},"c-priv-ctr":{"title":"私有制商品经济基本矛盾（私人 vs 社会劳动）","page":"第 8 页","chap":"六、政治经济学"},"t-pol-sv":{"title":"2. 剩余价值论（资本·剥削·积累·危机）","page":"第 8–9 页","chap":"六、政治经济学"},"c-cap-orig":{"title":"资本原始积累（定义·两途径·意义）","page":"第 8 页","chap":"六、政治经济学"},"c-lp-cond":{"title":"劳动力成为商品的两大基本条件","page":"第 8 页","chap":"六、政治经济学"},"c-lp-val":{"title":"劳动力商品的价值构成与特殊性","page":"第 8 页","chap":"六、政治经济学"},"s-lp-v":{"title":"价值构成（三项生活资料费用）","page":"第 8 页","chap":"六、政治经济学"},"s-lp-s":{"title":"使用价值的特殊性（价值源泉）","page":"第 8 页","chap":"六、政治经济学"},"c-cap-cv":{"title":"资本划分：不变资本 c 与可变资本 v","page":"第 8 页","chap":"六、政治经济学"},"s-cv-c":{"title":"不变资本 c（生产资料）","page":"第 8 页","chap":"六、政治经济学"},"s-cv-v":{"title":"可变资本 v（购买劳动力）","page":"第 8 页","chap":"六、政治经济学"},"c-sv-core":{"title":"剩余价值 m 实质与三种生产方法","page":"第 8–9 页","chap":"六、政治经济学"},"s-sv-ess":{"title":"实质与剩余价值率 m' = m / v","page":"第 8–9 页","chap":"六、政治经济学"},"s-sv-abs":{"title":"① 绝对剩余价值生产","page":"第 9 页","chap":"六、政治经济学"},"s-sv-rel":{"title":"② 相对剩余价值生产","page":"第 9 页","chap":"六、政治经济学"},"s-sv-ext":{"title":"③ 超额剩余价值","page":"第 9 页","chap":"六、政治经济学"},"c-cap-acc":{"title":"资本积累与资本有机构成 c : v","page":"第 9 页","chap":"六、政治经济学"},"s-acc-1":{"title":"实质与再生产","page":"第 9 页","chap":"六、政治经济学"},"s-acc-2":{"title":"资本有机构成与社会后果","page":"第 9 页","chap":"六、政治经济学"},"c-cap-cyc":{"title":"产业资本循环（三阶段）与资本周转","page":"第 9 页","chap":"六、政治经济学"},"c-cap-rep":{"title":"社会再生产（两大部类与核心问题）","page":"第 9 页","chap":"六、政治经济学"},"c-cap-wage":{"title":"工资实质、利润、平均利润与生产价格","page":"第 9 页","chap":"六、政治经济学"},"c-cap-bm":{"title":"资本主义基本矛盾（总根源）","page":"第 9 页","chap":"六、政治经济学"},"c-cap-cri":{"title":"资本主义经济危机（相对过剩与四阶段）","page":"第 9 页","chap":"六、政治经济学"},"t-pol-sup":{"title":"3. 资本主义政治制度与意识形态","page":"第 9 页","chap":"六、政治经济学"},"c-st-func":{"title":"资本主义国家对内/对外职能","page":"第 9 页","chap":"六、政治经济学"},"c-st-ess":{"title":"资本主义国家本质","page":"第 9 页","chap":"六、政治经济学"},"c-st-const":{"title":"资本主义宪法四大原则","page":"第 9 页","chap":"六、政治经济学"},"c-st-org":{"title":"国家组织形式：分权制衡","page":"第 9 页","chap":"六、政治经济学"},"c-st-lim":{"title":"资本主义政治制度三大局限性","page":"第 9 页","chap":"六、政治经济学"},"c-st-ideo":{"title":"资本主义意识形态本质","page":"第 9 页","chap":"六、政治经济学"},"t-pol-mon":{"title":"4. 垄断资本主义与经济全球化（原第五章）","page":"第 9–10 页","chap":"六、政治经济学"},"c-mn-stg":{"title":"资本主义发展两阶段（自由竞争→垄断）","page":"第 9 页","chap":"六、政治经济学"},"c-mn-cau":{"title":"垄断产生的三大原因","page":"第 10 页","chap":"六、政治经济学"},"c-mn-cmp":{"title":"垄断与竞争并存（不能消除竞争）","page":"第 10 页","chap":"六、政治经济学"},"c-mn-fch":{"title":"垄断条件下竞争三大特点","page":"第 10 页","chap":"六、政治经济学"},"s-mon-price":{"title":"★ 真题补遗：垄断价格与价值规律","page":"真题补遗","chap":"六、政治经济学"},"c-mn-sta":{"title":"国家垄断资本主义五种主要形式","page":"第 10 页","chap":"六、政治经济学"},"c-mn-imp":{"title":"帝国主义五大基本特征","page":"第 10 页","chap":"六、政治经济学"},"s-imp-1":{"title":"① 垄断组织起决定作用","page":"第 10 页","chap":"六、政治经济学"},"s-imp-2":{"title":"② 金融资本与金融寡头统治","page":"第 10 页","chap":"六、政治经济学"},"s-imp-3":{"title":"③ 资本输出具有特别重要意义","page":"第 10 页","chap":"六、政治经济学"},"s-imp-4":{"title":"④ 瓜分世界的国际垄断同盟形成","page":"第 10 页","chap":"六、政治经济学"},"s-imp-5":{"title":"⑤ 资本主义大国领土瓜分完毕","page":"第 10 页","chap":"六、政治经济学"},"c-mn-bw":{"title":"布雷顿森林体系（二战后→70年代初）","page":"第 10 页","chap":"六、政治经济学"},"c-mn-org":{"title":"三大国际经济组织（IMF/世行/WTO）","page":"第 10 页","chap":"六、政治经济学"},"c-mn-glb":{"title":"经济全球化（表现·动因·双重影响）","page":"第 10 页","chap":"六、政治经济学"},"s-glb-1":{"title":"三大表现：生产·贸易·金融全球化","page":"第 10 页","chap":"六、政治经济学"},"s-glb-2":{"title":"三大动因与双刃剑影响","page":"第 10 页","chap":"六、政治经济学"},"p-exam":{"title":"七、考场高分答题方法论（原考纲第10页）","page":"第 10 页","chap":"七、考场高分答题方法论（原考纲第10页）"},"c-ex-sa":{"title":"简答题作答规范（重点1–4章）","page":"第 10 页","chap":"七、考场高分答题方法论（原考纲第10页）"},"c-ex-tf":{"title":"辨析题作答规范","page":"第 10 页","chap":"七、考场高分答题方法论（原考纲第10页）"},"c-ex-es":{"title":"论述题作答规范","page":"第 10 页","chap":"七、考场高分答题方法论（原考纲第10页）"},"c-ex-fm":{"title":"原理阐述通用公式","page":"第 10 页","chap":"七、考场高分答题方法论（原考纲第10页）"}};
+
+const THEME_KEY = 'study_theme';
+const ANS_KEY = 'marxism_exam_answers_v1';
+const WB_KEY = 'marxism_exam_wrongbook_v1';
+
+const state = {
+  view: 'paper', // 'paper' | 'wrongbook' | 'gaps'
+  paperId: PAPERS[0].id,
+  filterType: 'all', // 'all' | 'choice' | 'open' | 'wrong' | 'gap'
+  wbPaperFilter: 'all',
+  gapStatusFilter: 'all', // 'all' | 'missing' | 'partial' | 'out_of_scope'
+  answers: {},
+  revealed: {},
+  wrongBook: {}
+};
+
+try {
+  const savedAns = localStorage.getItem(ANS_KEY);
+  if (savedAns) state.answers = JSON.parse(savedAns);
+} catch (e) {}
+try {
+  const savedWb = localStorage.getItem(WB_KEY);
+  if (savedWb) state.wrongBook = JSON.parse(savedWb);
+} catch (e) {}
+
+function saveAnswers() {
+  try { localStorage.setItem(ANS_KEY, JSON.stringify(state.answers)); } catch (e) {}
+}
+function saveWrongBook() {
+  try { localStorage.setItem(WB_KEY, JSON.stringify(state.wrongBook)); } catch (e) {}
+}
+
+function escapeHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Theme sync
+function applyTheme(isDark) {
+  document.body.classList.toggle('darkroom', isDark);
+  const label = isDark ? '亮色模式' : '暗室模式';
+  document.getElementById('themeToggle').textContent = label;
+  const mt = document.getElementById('mobileThemeToggle');
+  if (mt) mt.textContent = label;
+}
+let isDark = false;
+try { isDark = localStorage.getItem(THEME_KEY) === 'dark'; } catch (e) {}
+applyTheme(isDark);
+function toggleTheme() {
+  isDark = !isDark;
+  applyTheme(isDark);
+  try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+}
+document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+document.getElementById('mobileThemeToggle').addEventListener('click', toggleTheme);
+
+// Index lookup
+const QUESTION_MAP = {};
+const GAP_IDS = [];
+PAPERS.forEach(p => {
+  let qCount = 0;
+  p.sections.forEach(sec => {
+    sec.items.forEach(item => {
+      qCount++;
+      QUESTION_MAP[item.id] = { paper: p, sec, q: item };
+      if (item.kgStatus !== 'covered') GAP_IDS.push(item.id);
+    });
+  });
+  p.questionCount = qCount;
+});
+
+function arraysEqual(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  const sa = [...a].sort((x, y) => x - y);
+  const sb = [...b].sort((x, y) => x - y);
+  return sa.every((v, i) => v === sb[i]);
+}
+
+function getPaperStats(p) {
+  let choiceTotal = 0, choiceDone = 0, choiceCorrect = 0, wbCount = 0, gapCount = 0;
+  p.sections.forEach(sec => {
+    sec.items.forEach(item => {
+      if (state.wrongBook[item.id]) wbCount++;
+      if (item.kgStatus !== 'covered') gapCount++;
+      if (item.type === 'single' || item.type === 'multi') {
+        choiceTotal++;
+        const rec = state.answers[item.id];
+        if (rec && rec.checked) {
+          choiceDone++;
+          if (arraysEqual(rec.selected, item.ans)) choiceCorrect++;
+        }
+      }
+    });
+  });
+  return { choiceTotal, choiceDone, choiceCorrect, wbCount, gapCount };
+}
+
+function buildNavItem(p) {
+  const st = getPaperStats(p);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'paper-nav-btn' + (state.view === 'paper' && state.paperId === p.id ? ' active' : '');
+  const pillCls = p.campus === '联考' ? 'campus-lk' : (p.campus === '小测' ? 'campus-qz' : (p.campus === '模拟' ? 'campus-mk' : ''));
+  const subTxt = st.choiceTotal > 0
+    ? `共 ${p.questionCount} 题 · 选择 ${st.choiceDone}/${st.choiceTotal}`
+    : `共 ${p.questionCount} 道主观大题`;
+  btn.innerHTML = `
+    <div class="pn-top">
+      <span class="pn-title">${escapeHtml(p.shortTitle)}</span>
+      <span class="campus-pill ${pillCls}">${escapeHtml(p.campus)}</span>
+    </div>
+    <div class="pn-meta">
+      <span>${subTxt}</span>
+      <span>${st.wbCount ? '错题 ' + st.wbCount : ''}</span>
+    </div>
+  `;
+  btn.addEventListener('click', () => {
+    state.view = 'paper';
+    state.paperId = p.id;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  return btn;
+}
+
+function renderSidebar() {
+  const wbTotal = Object.keys(state.wrongBook).filter(id => QUESTION_MAP[id]).length;
+  document.getElementById('wbCountNav').textContent = wbTotal + ' 题';
+  document.getElementById('gapCountNav').textContent = GAP_IDS.length + ' 题';
+  const mWb = document.getElementById('mobileWbBtn');
+  if (mWb) mWb.textContent = '★ 错题 (' + wbTotal + ')';
+
+  document.getElementById('wrongBookNav').classList.toggle('active', state.view === 'wrongbook');
+  document.getElementById('gapBookNav').classList.toggle('active', state.view === 'gaps');
+
+  const examList = document.getElementById('examNavList');
+  const mockList = document.getElementById('mockNavList');
+  const quizList = document.getElementById('quizNavList');
+  examList.innerHTML = '';
+  mockList.innerHTML = '';
+  quizList.innerHTML = '';
+
+  const mSel = document.getElementById('mobilePaperSelect');
+  mSel.innerHTML = '';
+
+  PAPERS.forEach(p => {
+    const btn = buildNavItem(p);
+    if (p.group === 'quiz') quizList.appendChild(btn);
+    else if (p.group === 'mock') mockList.appendChild(btn);
+    else examList.appendChild(btn);
+
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    opt.textContent = `${p.shortTitle} (${p.questionCount}题)`;
+    if (state.view === 'paper' && state.paperId === p.id) opt.selected = true;
+    mSel.appendChild(opt);
+  });
+
+  const optGap = document.createElement('option');
+  optGap.value = '__gaps__';
+  optGap.textContent = `⛔ 超纲题汇总 (${GAP_IDS.length}题)`;
+  if (state.view === 'gaps') optGap.selected = true;
+  mSel.appendChild(optGap);
+
+  const optWb = document.createElement('option');
+  optWb.value = '__wrongbook__';
+  optWb.textContent = `★ 我的错题本 (${wbTotal}题)`;
+  if (state.view === 'wrongbook') optWb.selected = true;
+  mSel.appendChild(optWb);
+}
+
+document.getElementById('mobilePaperSelect').addEventListener('change', e => {
+  const v = e.target.value;
+  if (v === '__wrongbook__') state.view = 'wrongbook';
+  else if (v === '__gaps__') state.view = 'gaps';
+  else { state.view = 'paper'; state.paperId = v; }
+  renderAll();
+});
+
+document.getElementById('wrongBookNav').addEventListener('click', () => {
+  state.view = 'wrongbook';
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.getElementById('gapBookNav').addEventListener('click', () => {
+  state.view = 'gaps';
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.getElementById('mobileWbBtn').addEventListener('click', () => {
+  state.view = state.view === 'wrongbook' ? 'paper' : 'wrongbook';
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+function renderKgSection(qItem) {
+  const isOos = qItem.kgStatus === 'out_of_scope';
+  const statusTag = isOos
+    ? '<span class="q-tag q-status-oos">⛔ 含第6/7章（不在前5章考纲内）</span>'
+    : '';
+
+  const pills = (qItem.kgRefs || []).map(nid => {
+    const info = KG_NODES[nid];
+    if (!info) return '';
+    return `<a class="kg-link-pill" href="./knowledge-graph.html?node=${encodeURIComponent(nid)}" target="_blank" title="打开知识图谱并原地展开该考点卡片">🔗 ${escapeHtml(info.chap)} · ${escapeHtml(info.title)}${info.page ? ' (' + escapeHtml(info.page) + ')' : ''} ↗</a>`;
+  }).join('');
+
+  let gapHtml = '';
+  if (isOos && qItem.kgGapNote) {
+    gapHtml = `
+      <div class="kg-gap-box type-out_of_scope">
+        <div class="kg-gap-head">📌 考纲范围说明（含第 6/7 章超纲内容）</div>
+        <div>${escapeHtml(qItem.kgGapNote)}</div>
+      </div>
+    `;
+  }
+
+  return { statusTag, pillsHtml: pills ? `<div class="kg-bar">${pills}</div>` : '', gapHtml };
+}
+
+function renderQuestionCard(qItem, secName, paperObj, showSourceBadge) {
+  const inWb = !!state.wrongBook[qItem.id];
+  const card = document.createElement('article');
+  card.className = 'q-card' + (inWb ? ' in-wb' : '');
+  card.dataset.qid = qItem.id;
+
+  const typeLabel = qItem.type === 'single' ? '单选' : qItem.type === 'multi' ? '多选' : '主观题';
+  const typeCls = qItem.type === 'multi' ? 'q-tag q-tag-multi' : 'q-tag';
+  const srcTag = showSourceBadge ? `<span class="q-tag q-source-tag">${escapeHtml(paperObj.shortTitle)}</span>` : '';
+  const kgInfo = renderKgSection(qItem);
+
+  let bodyHtml = `
+    <div class="q-head">
+      <div class="q-badges">
+        <span class="q-code">${escapeHtml(qItem.num)}</span>
+        ${srcTag}
+        <span class="${typeCls}">${typeLabel}</span>
+        ${qItem.score && qItem.score !== typeLabel ? `<span class="q-tag">${escapeHtml(qItem.score)}</span>` : ''}
+        ${kgInfo.statusTag}
+      </div>
+      <button class="wrong-btn ${inWb ? 'active' : ''}" data-action="toggle-wb" data-qid="${escapeHtml(qItem.id)}" type="button">
+        ${inWb ? '★ 已在错题本' : '☆ 加入错题本'}
+      </button>
+    </div>
+    ${kgInfo.pillsHtml}
+    <div class="q-stem">${qItem.stem}</div>
+  `;
+
+  if (qItem.type === 'single' || qItem.type === 'multi') {
+    const rec = state.answers[qItem.id] || { selected: [], checked: false };
+    const isChecked = !!rec.checked;
+    const isTwoCol = qItem.opts.every(o => o.length <= 22) && qItem.type === 'single';
+    bodyHtml += `<div class="opts-grid ${isTwoCol ? 'two-col' : ''}">`;
+    qItem.opts.forEach((optTxt, idx) => {
+      const letter = String.fromCharCode(65 + idx);
+      const sel = rec.selected.includes(idx);
+      let cls = 'opt-btn';
+      if (isChecked) {
+        if (qItem.ans.includes(idx)) cls += ' correct';
+        else if (sel) cls += ' wrong';
+      } else if (sel) {
+        cls += ' selected';
+      }
+      bodyHtml += `
+        <button class="${cls}" data-action="pick-opt" data-qid="${escapeHtml(qItem.id)}" data-idx="${idx}" type="button">
+          <span class="opt-letter">${letter}</span>
+          <span>${escapeHtml(optTxt)}</span>
+        </button>
+      `;
+    });
+    bodyHtml += `</div>`;
+
+    const isRight = isChecked && arraysEqual(rec.selected, qItem.ans);
+    const ansLetters = qItem.ans.map(i => String.fromCharCode(65 + i)).join('');
+    bodyHtml += `<div class="q-actions">`;
+    if (qItem.type === 'multi' && !isChecked) {
+      bodyHtml += `<button class="check-btn" data-action="check-multi" data-qid="${escapeHtml(qItem.id)}" type="button">核对答案</button>`;
+    }
+    if (!isChecked) {
+      bodyHtml += `<button class="reset-q-btn" data-action="peek-choice" data-qid="${escapeHtml(qItem.id)}" type="button">直接看答案</button>`;
+    }
+    if (isChecked) {
+      bodyHtml += `<span class="judge-pill ${isRight ? 'judge-ok' : 'judge-bad'}">${isRight ? '✓ 回答正确' : '✗ 回答有误 · 答案 ' + ansLetters}</span>`;
+      bodyHtml += `<button class="reset-q-btn" data-action="reset-q" data-qid="${escapeHtml(qItem.id)}" type="button">重做本题</button>`;
+    }
+    bodyHtml += `</div>`;
+
+    bodyHtml += `
+      <div class="ans-drawer ${isChecked ? 'open' : ''}">
+        <div class="ans-label">参考答案与解析</div>
+        <div>${qItem.answerHtml}</div>
+        ${kgInfo.gapHtml}
+        ${qItem.flawNote ? `<div class="flaw-note">${escapeHtml(qItem.flawNote)}</div>` : ''}
+      </div>
+    `;
+  } else {
+    const isOpen = !!state.revealed[qItem.id];
+    bodyHtml += `
+      <div class="q-actions">
+        <button class="reveal-btn" data-action="toggle-reveal" data-qid="${escapeHtml(qItem.id)}" type="button">
+          ${isOpen ? '隐藏参考答案' : '显示参考答案'}
+        </button>
+      </div>
+      ${!isOpen && qItem.kgStatus !== 'covered' ? kgInfo.gapHtml : ''}
+      <div class="ans-drawer ${isOpen ? 'open' : ''}">
+        <div class="ans-label">参考答案与要点</div>
+        <div>${qItem.answerHtml}</div>
+        ${kgInfo.gapHtml}
+        ${qItem.flawNote ? `<div class="flaw-note">${escapeHtml(qItem.flawNote)}</div>` : ''}
+      </div>
+    `;
+  }
+
+  card.innerHTML = bodyHtml;
+  return card;
+}
+
+function renderPaperView() {
+  const p = PAPERS.find(x => x.id === state.paperId) || PAPERS[0];
+  const st = getPaperStats(p);
+  const main = document.getElementById('mainArea');
+  main.innerHTML = '';
+
+  const mast = document.createElement('header');
+  mast.className = 'masthead';
+  const choiceSummary = st.choiceTotal > 0 ? `<span>选择题已做 ${st.choiceDone} / ${st.choiceTotal}（答对 ${st.choiceCorrect}）</span>` : '';
+  mast.innerHTML = `
+    <h1>${escapeHtml(p.title)}</h1>
+    <div class="masthead-meta">
+      <span>${escapeHtml(p.meta)}</span>
+      <span>共 ${p.questionCount} 题</span>
+      ${choiceSummary}
+      ${st.gapCount > 0 ? `<span>含超纲题 ${st.gapCount} 题</span>` : ''}
+    </div>
+    ${p.notice ? `<div class="notice-banner">${escapeHtml(p.notice)}</div>` : ''}
+  `;
+  main.appendChild(mast);
+
+  const tb = document.createElement('div');
+  tb.className = 'toolbar';
+  tb.innerHTML = `
+    <div class="filter-pills">
+      <button class="pill-btn ${state.filterType === 'all' ? 'active' : ''}" data-filter="all" type="button">全部 (${p.questionCount})</button>
+      ${st.choiceTotal > 0 ? `<button class="pill-btn ${state.filterType === 'choice' ? 'active' : ''}" data-filter="choice" type="button">仅选择题 (${st.choiceTotal})</button>` : ''}
+      <button class="pill-btn ${state.filterType === 'open' ? 'active' : ''}" data-filter="open" type="button">主观大题</button>
+      ${st.gapCount > 0 ? `<button class="pill-btn pill-gap ${state.filterType === 'gap' ? 'active' : ''}" data-filter="gap" type="button">超纲题 (${st.gapCount})</button>` : ''}
+      <button class="pill-btn ${state.filterType === 'wrong' ? 'active' : ''}" data-filter="wrong" type="button">本卷错题 (${st.wbCount})</button>
+    </div>
+    <div class="action-btns">
+      <button class="act-btn" id="expandAllBtn" type="button">展开大题答案</button>
+      <button class="act-btn" id="collapseAllBtn" type="button">收起大题答案</button>
+      <button class="act-btn act-danger" id="resetPaperBtn" type="button">重置本卷作答</button>
+    </div>
+  `;
+  main.appendChild(tb);
+
+  tb.querySelectorAll('.pill-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      state.filterType = b.dataset.filter;
+      renderPaperView();
+    });
+  });
+
+  tb.querySelector('#expandAllBtn').addEventListener('click', () => {
+    p.sections.forEach(sec => sec.items.forEach(item => {
+      if (item.type === 'subj') state.revealed[item.id] = true;
+    }));
+    renderPaperView();
+  });
+  tb.querySelector('#collapseAllBtn').addEventListener('click', () => {
+    p.sections.forEach(sec => sec.items.forEach(item => {
+      delete state.revealed[item.id];
+    }));
+    renderPaperView();
+  });
+  tb.querySelector('#resetPaperBtn').addEventListener('click', () => {
+    if (!confirm(`确定要清空「${p.shortTitle}」的做题选择和展开记录吗？（不会删除错题本）`)) return;
+    p.sections.forEach(sec => sec.items.forEach(item => {
+      delete state.answers[item.id];
+      delete state.revealed[item.id];
+    }));
+    saveAnswers();
+    renderAll();
+  });
+
+  let shownCount = 0;
+  p.sections.forEach(sec => {
+    const filtered = sec.items.filter(item => {
+      if (state.filterType === 'choice') return item.type === 'single' || item.type === 'multi';
+      if (state.filterType === 'open') return item.type === 'subj';
+      if (state.filterType === 'gap') return item.kgStatus !== 'covered';
+      if (state.filterType === 'wrong') return !!state.wrongBook[item.id];
+      return true;
+    });
+    if (!filtered.length) return;
+    shownCount += filtered.length;
+
+    const secEl = document.createElement('section');
+    secEl.className = 'sec-group';
+    secEl.innerHTML = `<div class="sec-head"><h2 class="sec-title">${escapeHtml(sec.name)}</h2></div>`;
+    filtered.forEach(item => secEl.appendChild(renderQuestionCard(item, sec.name, p, false)));
+    main.appendChild(secEl);
+  });
+
+  if (shownCount === 0) {
+    const emp = document.createElement('div');
+    emp.className = 'empty-state';
+    emp.textContent = '当前筛选条件下暂无题目，可切换上方筛选按钮查看其他题型。';
+    main.appendChild(emp);
+  }
+}
+
+function renderWrongBookView() {
+  const main = document.getElementById('mainArea');
+  main.innerHTML = '';
+
+  const wbIds = Object.keys(state.wrongBook).filter(id => QUESTION_MAP[id]);
+  const mast = document.createElement('header');
+  mast.className = 'masthead';
+  mast.innerHTML = `
+    <h1>★ 我的错题本</h1>
+    <div class="masthead-meta">
+      <span>当前共收藏 <strong>${wbIds.length}</strong> 道错题</span>
+      <span>支持直接在错题本中重做选择或对照知识图谱卡片复习</span>
+    </div>
+  `;
+  main.appendChild(mast);
+
+  const tb = document.createElement('div');
+  tb.className = 'toolbar';
+  let paperPills = `<button class="pill-btn ${state.wbPaperFilter === 'all' ? 'active' : ''}" data-wp="all" type="button">全部试卷 (${wbIds.length})</button>`;
+  PAPERS.forEach(p => {
+    const cnt = wbIds.filter(id => QUESTION_MAP[id].paper.id === p.id).length;
+    if (cnt > 0) {
+      paperPills += `<button class="pill-btn ${state.wbPaperFilter === p.id ? 'active' : ''}" data-wp="${escapeHtml(p.id)}" type="button">${escapeHtml(p.shortTitle)} (${cnt})</button>`;
+    }
+  });
+  tb.innerHTML = `
+    <div class="filter-pills">${paperPills}</div>
+    <div class="action-btns">
+      <button class="act-btn" id="wbExpandAll" type="button">展开全部大题答案</button>
+      <button class="act-btn" id="wbCollapseAll" type="button">收起大题答案</button>
+      ${wbIds.length ? `<button class="act-btn act-danger" id="wbClearAll" type="button">清空错题本</button>` : ''}
+    </div>
+  `;
+  main.appendChild(tb);
+
+  tb.querySelectorAll('.pill-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      state.wbPaperFilter = b.dataset.wp;
+      renderWrongBookView();
+    });
+  });
+
+  const shownIds = wbIds.filter(id => state.wbPaperFilter === 'all' || QUESTION_MAP[id].paper.id === state.wbPaperFilter);
+  tb.querySelector('#wbExpandAll').addEventListener('click', () => {
+    shownIds.forEach(id => {
+      if (QUESTION_MAP[id].q.type === 'subj') state.revealed[id] = true;
+    });
+    renderWrongBookView();
+  });
+  tb.querySelector('#wbCollapseAll').addEventListener('click', () => {
+    shownIds.forEach(id => { delete state.revealed[id]; });
+    renderWrongBookView();
+  });
+  const clearBtn = tb.querySelector('#wbClearAll');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      if (!confirm('确定要清空全部错题本收藏吗？')) return;
+      state.wrongBook = {};
+      saveWrongBook();
+      renderAll();
+    });
+  }
+
+  if (!shownIds.length) {
+    const emp = document.createElement('div');
+    emp.className = 'empty-state';
+    emp.innerHTML = '暂无错题记录。<br>在任意一套试卷中点击题目右上角的 <strong>「☆ 加入错题本」</strong>，即可自动归集到这里集中复习。';
+    main.appendChild(emp);
+    return;
+  }
+
+  shownIds.forEach(id => {
+    const { paper, sec, q } = QUESTION_MAP[id];
+    main.appendChild(renderQuestionCard(q, sec.name, paper, true));
+  });
+}
+
+function renderGapsView() {
+  const main = document.getElementById('mainArea');
+  main.innerHTML = '';
+
+  const mast = document.createElement('header');
+  mast.className = 'masthead';
+  mast.innerHTML = `
+    <h1>⛔ 超纲题汇总（第 6 / 7 章）</h1>
+    <div class="masthead-meta">
+      <span>共 <strong>${GAP_IDS.length}</strong> 道题目涉及第 6/7 章内容</span>
+    </div>
+    <div class="notice-banner">本课程期末考纲范围为【导论—第五章】。以下题目部分选项或题干涉及教材第六章（社会主义的发展及其规律）或第七章（共产主义崇高理想），已在此单独汇总，复习时可酌情了解即可。</div>
+  `;
+  main.appendChild(mast);
+
+  const tb = document.createElement('div');
+  tb.className = 'toolbar';
+  tb.innerHTML = `
+    <div class="filter-pills">
+      <button class="pill-btn active" type="button">全部超纲题 (${GAP_IDS.length})</button>
+    </div>
+    <div class="action-btns">
+      <button class="act-btn" id="gapExpandAll" type="button">全部展开答案</button>
+      <button class="act-btn" id="gapCollapseAll" type="button">全部收起答案</button>
+    </div>
+  `;
+  main.appendChild(tb);
+
+  const shownIds = GAP_IDS;
+  tb.querySelector('#gapExpandAll').addEventListener('click', () => {
+    shownIds.forEach(id => {
+      const q = QUESTION_MAP[id].q;
+      if (q.type === 'subj') state.revealed[id] = true;
+    });
+    renderGapsView();
+  });
+  tb.querySelector('#gapCollapseAll').addEventListener('click', () => {
+    shownIds.forEach(id => { delete state.revealed[id]; });
+    renderGapsView();
+  });
+
+  shownIds.forEach(id => {
+    const { paper, sec, q } = QUESTION_MAP[id];
+    main.appendChild(renderQuestionCard(q, sec.name, paper, true));
+  });
+}
+
+function renderAll() {
+  renderSidebar();
+  if (state.view === 'wrongbook') renderWrongBookView();
+  else if (state.view === 'gaps') renderGapsView();
+  else renderPaperView();
+}
+
+// Event Delegation inside #mainArea
+document.getElementById('mainArea').addEventListener('click', e => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const qid = btn.dataset.qid;
+  const meta = QUESTION_MAP[qid];
+  if (!meta) return;
+  const { q: qItem } = meta;
+
+  if (action === 'toggle-wb') {
+    if (state.wrongBook[qid]) delete state.wrongBook[qid];
+    else state.wrongBook[qid] = Date.now();
+    saveWrongBook();
+    renderAll();
+    return;
+  }
+
+  if (action === 'toggle-reveal') {
+    state.revealed[qid] = !state.revealed[qid];
+    renderAll();
+    return;
+  }
+
+  if (action === 'peek-choice') {
+    state.answers[qid] = { selected: [], checked: true };
+    saveAnswers();
+    renderAll();
+    return;
+  }
+
+  if (action === 'pick-opt') {
+    const idx = Number(btn.dataset.idx);
+    if (qItem.type === 'single') {
+      state.answers[qid] = { selected: [idx], checked: true };
+      saveAnswers();
+      renderAll();
+    } else if (qItem.type === 'multi') {
+      const rec = state.answers[qid] || { selected: [], checked: false };
+      if (rec.checked) return;
+      const pos = rec.selected.indexOf(idx);
+      if (pos >= 0) rec.selected.splice(pos, 1);
+      else rec.selected.push(idx);
+      state.answers[qid] = rec;
+      saveAnswers();
+      renderAll();
+    }
+    return;
+  }
+
+  if (action === 'check-multi') {
+    const rec = state.answers[qid] || { selected: [], checked: false };
+    if (!rec.selected.length) {
+      alert('请至少选择一个选项后再核对答案。');
+      return;
+    }
+    rec.checked = true;
+    state.answers[qid] = rec;
+    saveAnswers();
+    renderAll();
+    return;
+  }
+
+  if (action === 'reset-q') {
+    delete state.answers[qid];
+    saveAnswers();
+    renderAll();
+    return;
+  }
+});
+
+renderAll();
+</script>
+</body>
+</html>
