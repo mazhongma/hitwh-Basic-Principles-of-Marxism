@@ -33,7 +33,10 @@
 ## 快速使用
 
 ### 方式一：在线直接打开（推荐）
-在仓库 **Settings → Pages** 中将 Branch 设为 `main` / `/ (root)` 开启 GitHub Pages 后，直接访问生成的页面链接即可。
+无需下载，点击下方链接即可在电脑、iPad 或手机浏览器中直接使用：
+- **导航首页**：https://mazhongma.github.io/hitwh-Basic-Principles-of-Marxism/
+- **知识图谱**：https://mazhongma.github.io/hitwh-Basic-Principles-of-Marxism/knowledge-graph.html
+- **真题与模拟自测库**：https://mazhongma.github.io/hitwh-Basic-Principles-of-Marxism/exam-practice.html
 
 ### 方式二：下载离线使用
 1. 点击页面右上角绿色 **`Code`** 按钮 → **`Download ZIP`** 并解压；
