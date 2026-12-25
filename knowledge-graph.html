@@ -1247,6 +1247,50 @@
     .legend-bar { display: none; }
     .search-input { width: 130px; }
   }
+
+  /* 已考/已掌握纯树筛选（方案 B） */
+  .btn.filter-tested-on {
+    background: var(--known-ink);
+    border-color: var(--known-ink);
+    color: #ffffff;
+  }
+  body.darkroom .btn.filter-tested-on { color: #0b0e14; }
+  #testedCounter {
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 1px 6px;
+    transition: background-color 0.14s, color 0.14s;
+  }
+  #testedCounter:hover {
+    background: var(--known-bg);
+    color: var(--known-ink);
+  }
+  #testedCounter.filter-active {
+    background: var(--known-bg);
+    color: var(--known-ink);
+    font-weight: 700;
+  }
+  .filter-toast {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 30;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .filter-toast.is-active {
+    background: var(--known-ink);
+    color: #ffffff;
+  }
+  body.darkroom .filter-toast.is-active { color: #0b0e14; }
 </style>
 </head>
 <body>
@@ -1266,6 +1310,7 @@
       <div class="tb-div"></div>
       <button class="btn active" id="multiDetailBtn" type="button" title="支持同时在大画布展开多张卡片">多卡同开：开</button>
       <button class="btn" id="collapseDetailsBtn" type="button" title="收起画布上所有已展开的详情卡片">收起卡片</button>
+      <button class="btn" id="filterTestedBtn" type="button" title="一键仅显示已考知识点（纯树过滤收起，再点恢复全图）">✓ 仅看已考 (0)</button>
     </div>
 
     <div class="tb-group">
@@ -1305,6 +1350,7 @@
     <!-- SVG 交互画布 -->
     <div class="canvas-wrap" id="canvasWrap">
       <button class="toolbar-restore-btn hidden" id="showToolbarBtn" type="button" title="展开顶部工具栏 (H)">▾ 展开工具栏</button>
+      <div class="filter-toast hidden" id="filterToast"></div>
       <div class="mode-banner hidden" id="linkBanner">
         <span id="linkBannerText">连线模式：请点击起点节点</span>
         <button id="cancelLinkBtn" type="button">取消 (Esc)</button>
@@ -1853,6 +1899,32 @@ function computeLayout() {
   }
   countDesc('root');
 
+  // 纯树筛选集合（方案 B）：仅保留已勾选知识点及通往 root 的全部祖先，不修改原 node.collapsed
+  let keepSet = null;
+  if (typeof filterTestedOnly !== 'undefined' && filterTestedOnly) {
+    const marked = graph.nodes.filter(n => isKnowledgeNode(n) && Boolean(n.tested));
+    if (marked.length > 0) {
+      keepSet = new Set();
+      marked.forEach(n => {
+        let cur = n;
+        let guard = 0;
+        while (cur && guard++ < 30) {
+          keepSet.add(cur.id);
+          cur = cur.parentId ? nodeMap.get(cur.parentId) : null;
+        }
+      });
+      if (nodeMap.has('root')) keepSet.add('root');
+    } else {
+      filterTestedOnly = false;
+      setTimeout(() => showFilterToast(`已全部取消勾选，已恢复显示完整图谱`, false), 0);
+    }
+  }
+  const activeKids = id => {
+    const raw = childrenMap.get(id) || [];
+    return keepSet ? raw.filter(c => keepSet.has(c.id)) : raw;
+  };
+  const viewCollapsed = node => (keepSet ? false : Boolean(node.collapsed));
+
   // 预计算每个可见层级的最大宽度，确保父层展开成大卡片时子列自动右移不重叠
   const metricsMap = new Map();
   const maxWidthByDepth = new Map();
@@ -1861,8 +1933,8 @@ function computeLayout() {
     const m = computeNodeMetrics(node, depth, rels.length, rels);
     metricsMap.set(node.id, m);
     maxWidthByDepth.set(depth, Math.max(maxWidthByDepth.get(depth) || 0, m.width));
-    const kids = childrenMap.get(node.id) || [];
-    if (kids.length && !node.collapsed) {
+    const kids = activeKids(node.id);
+    if (kids.length && !viewCollapsed(node)) {
       for (const c of kids) measureVisible(c, depth + 1);
     }
   }
@@ -1883,13 +1955,13 @@ function computeLayout() {
   let cursorPx = 0;
 
   function layoutSubtree(node, depth) {
-    const kids = childrenMap.get(node.id) || [];
+    const kids = activeKids(node.id);
     const m = metricsMap.get(node.id);
     const baseX = colX[depth] !== undefined ? colX[depth] : (colX[colX.length - 1] + (depth - colX.length + 1) * 320);
 
     let y = 0;
     const subtreeStartPx = cursorPx;
-    if (!kids.length || node.collapsed) {
+    if (!kids.length || viewCollapsed(node)) {
       y = cursorPx;
       cursorPx += m.height + SIBLING_GAP;
     } else {
@@ -1954,7 +2026,7 @@ function renderGraph() {
   const treePaths = [];
   layoutMap.forEach(info => {
     const { node, x, y, w, h, kids } = info;
-    if (!kids.length || node.collapsed) return;
+    if (!kids.length || (!(typeof filterTestedOnly !== 'undefined' && filterTestedOnly) && node.collapsed)) return;
     const x1 = x + w + 18;
     const y1 = y + Math.min(h / 2, 20);
     for (const child of kids) {
@@ -2207,7 +2279,7 @@ function renderGraph() {
     }
 
     let foldHtml = '';
-    if (kids.length > 0) {
+    if (kids.length > 0 && !(typeof filterTestedOnly !== 'undefined' && filterTestedOnly)) {
       const collapsed = Boolean(node.collapsed);
       const badgeText = collapsed ? `+${kids.length}` : '−';
       const bw = collapsed ? Math.max(24, String(badgeText).length * 7 + 10) : 20;
@@ -2380,7 +2452,8 @@ function renderGraph() {
 
   const kNodes = graph.nodes.filter(isKnowledgeNode);
   const testedCount = kNodes.filter(n => Boolean(n.tested)).length;
-  document.getElementById('testedCounter').textContent = `已考 ${testedCount} / ${kNodes.length}`;
+  if (typeof updateFilterTestedUI === 'function') updateFilterTestedUI(testedCount, kNodes.length);
+  else document.getElementById('testedCounter').textContent = `已考 ${testedCount} / ${kNodes.length}`;
 
   applyTransform();
   syncInspector();
@@ -3185,6 +3258,7 @@ document.getElementById('zoomFitBtn').addEventListener('click', fitToScreen);
 
 // 层级一键展开/折叠
 document.getElementById('lvlChapBtn').addEventListener('click', () => {
+  if (typeof filterTestedOnly !== 'undefined' && filterTestedOnly) filterTestedOnly = false;
   graph.nodes.forEach(n => {
     if (n.id === 'root') n.collapsed = false;
     else if (n.parentId === 'root') n.collapsed = true;
@@ -3195,6 +3269,7 @@ document.getElementById('lvlChapBtn').addEventListener('click', () => {
 });
 
 document.getElementById('lvlSecBtn').addEventListener('click', () => {
+  if (typeof filterTestedOnly !== 'undefined' && filterTestedOnly) filterTestedOnly = false;
   graph.nodes.forEach(n => {
     if (n.id === 'root') n.collapsed = false;
     else if (n.id.startsWith('p-')) {
@@ -3210,6 +3285,7 @@ document.getElementById('lvlSecBtn').addEventListener('click', () => {
 });
 
 document.getElementById('lvlGrpBtn').addEventListener('click', () => {
+  if (typeof filterTestedOnly !== 'undefined' && filterTestedOnly) filterTestedOnly = false;
   graph.nodes.forEach(n => {
     if (n.id === 'root' || n.id.startsWith('p-') || n.id.startsWith('t-')) {
       n.collapsed = false;
@@ -3223,6 +3299,7 @@ document.getElementById('lvlGrpBtn').addEventListener('click', () => {
 });
 
 document.getElementById('lvlAllBtn').addEventListener('click', () => {
+  if (typeof filterTestedOnly !== 'undefined' && filterTestedOnly) filterTestedOnly = false;
   graph.nodes.forEach(n => { n.collapsed = false; });
   renderGraph();
   persistGraph();
@@ -3390,6 +3467,70 @@ toggleInspBtn.addEventListener('click', () => setInspectorOpen(inspectorEl.class
 document.getElementById('closeInspBtn').addEventListener('click', () => setInspectorOpen(false));
 mobileOpenInspBtn.addEventListener('click', () => setInspectorOpen(true));
 setInspectorOpen(false);
+
+// 一键筛选已勾选「已考 / 已掌握」知识点（方案 B：纯树过滤收起，不修改原数据与折叠状态）
+let filterTestedOnly = false;
+let filterToastTimer = null;
+const MARKER_TERM = '已考';
+const filterTestedBtn = document.getElementById('filterTestedBtn');
+const testedCounterEl = document.getElementById('testedCounter');
+const filterToastEl = document.getElementById('filterToast');
+
+function showFilterToast(msg, isActive) {
+  if (!filterToastEl) return;
+  filterToastEl.textContent = msg;
+  filterToastEl.classList.toggle('is-active', Boolean(isActive));
+  filterToastEl.classList.remove('hidden');
+  if (filterToastTimer) clearTimeout(filterToastTimer);
+  filterToastTimer = setTimeout(() => {
+    filterToastEl.classList.add('hidden');
+  }, 2400);
+}
+
+function updateFilterTestedUI(testedCount, totalCount) {
+  if (testedCounterEl) {
+    testedCounterEl.textContent = `${MARKER_TERM} ${testedCount} / ${totalCount}`;
+    testedCounterEl.classList.toggle('filter-active', filterTestedOnly);
+    testedCounterEl.title = `点击${filterTestedOnly ? '退出筛选并恢复全图' : '仅看' + MARKER_TERM + '知识点'}`;
+  }
+  if (filterTestedBtn) {
+    filterTestedBtn.classList.toggle('filter-tested-on', filterTestedOnly);
+    filterTestedBtn.textContent = filterTestedOnly
+      ? `✓ 退出筛选 (${testedCount})`
+      : `✓ 仅看${MARKER_TERM} (${testedCount})`;
+  }
+}
+
+function setFilterTested(nextOn, opts) {
+  const o = opts || {};
+  const kNodes = graph.nodes.filter(isKnowledgeNode);
+  const testedCount = kNodes.filter(n => Boolean(n.tested)).length;
+  if (nextOn && testedCount === 0) {
+    filterTestedOnly = false;
+    updateFilterTestedUI(0, kNodes.length);
+    if (!o.silent) showFilterToast(`暂无${MARKER_TERM}知识点，请先点节点方框打勾`, false);
+    return;
+  }
+  filterTestedOnly = Boolean(nextOn);
+  renderGraph();
+  if (!o.noFit) fitToScreen();
+  if (!o.silent) {
+    showFilterToast(
+      filterTestedOnly
+        ? `已筛选：仅显示 ${testedCount} 个${MARKER_TERM}知识点及祖先分支`
+        : '已恢复显示完整知识图谱',
+      filterTestedOnly
+    );
+  }
+}
+
+if (filterTestedBtn) {
+  filterTestedBtn.addEventListener('click', () => setFilterTested(!filterTestedOnly));
+}
+if (testedCounterEl) {
+  testedCounterEl.addEventListener('click', () => setFilterTested(!filterTestedOnly));
+}
+
 
 // 顶部工具栏显隐开关（支持记忆与 H 快捷键）
 const TOOLBAR_KEY = 'kg_toolbar_hidden';
