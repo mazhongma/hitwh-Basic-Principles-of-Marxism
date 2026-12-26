@@ -1905,13 +1905,25 @@ function computeLayout() {
     const marked = graph.nodes.filter(n => isKnowledgeNode(n) && Boolean(n.tested));
     if (marked.length > 0) {
       keepSet = new Set();
+      const addDesc = id => {
+        const kids = childrenMap.get(id) || [];
+        kids.forEach(k => {
+          if (!keepSet.has(k.id)) {
+            keepSet.add(k.id);
+            addDesc(k.id);
+          }
+        });
+      };
       marked.forEach(n => {
+        // 向上保留全部祖先
         let cur = n;
         let guard = 0;
         while (cur && guard++ < 30) {
           keepSet.add(cur.id);
           cur = cur.parentId ? nodeMap.get(cur.parentId) : null;
         }
+        // 向下保留全部后代子节点（父节点打勾时，其子节点一并显示）
+        addDesc(n.id);
       });
       if (nodeMap.has('root')) keepSet.add('root');
     } else {
